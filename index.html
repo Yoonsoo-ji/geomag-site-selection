@@ -1,0 +1,1063 @@
+<!DOCTYPE html>
+<html>
+<head>
+    
+    <meta http-equiv="content-type" content="text/html; charset=UTF-8" />
+    <script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.3/dist/leaflet.js"></script>
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/Leaflet.awesome-markers/2.0.2/leaflet.awesome-markers.js"></script>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.3/dist/leaflet.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.2/dist/css/bootstrap.min.css"/>
+    <link rel="stylesheet" href="https://netdna.bootstrapcdn.com/bootstrap/3.0.0/css/bootstrap-glyphicons.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.2.0/css/all.min.css"/>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/Leaflet.awesome-markers/2.0.2/leaflet.awesome-markers.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/python-visualization/folium/folium/templates/leaflet.awesome.rotate.min.css"/>
+    
+            <meta name="viewport" content="width=device-width,
+                initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+            <style>
+                #map_59dc56451147867a6ea3659bbdd4ffd8 {
+                    position: relative;
+                    width: 100.0%;
+                    height: 100.0%;
+                    left: 0.0%;
+                    top: 0.0%;
+                }
+                .leaflet-container { font-size: 1rem; }
+            </style>
+
+            <style>html, body {
+                width: 100%;
+                height: 100%;
+                margin: 0;
+                padding: 0;
+            }
+            </style>
+
+            <style>#map {
+                position:absolute;
+                top:0;
+                bottom:0;
+                right:0;
+                left:0;
+                }
+            </style>
+
+            <script>
+                L_NO_TOUCH = false;
+                L_DISABLE_3D = false;
+            </script>
+
+        
+</head>
+<body>
+    
+    <script>(function(){fetch('data/zone_power.geojson').then(function(r){if(!r.ok)throw new Error(r.status);return r.json();}).then(function(d){L.geoJSON(d,{style:function(){return{fillColor:'#FF3300',color:'#CC0000',weight:1,fillOpacity:0.32}},onEachFeature:function(f,l){l.bindTooltip('⚡ [1] 고압철탑·송전탑 제외 (1.0 km)');}}).addTo(feature_group_3be229e34d07d37c6d4933f4ea1be4e8);}).catch(function(e){console.warn('zone_power:',e.message);});})();</script>
+    <script>(function(){fetch('data/zone_railway.geojson').then(function(r){if(!r.ok)throw new Error(r.status);return r.json();}).then(function(d){L.geoJSON(d,{style:function(){return{fillColor:'#FF7700',color:'#CC4400',weight:1,fillOpacity:0.32}},onEachFeature:function(f,l){l.bindTooltip('🚆 [2] 철도 제외 (5.0 km)');}}).addTo(feature_group_8a0a697ab37a8381a5a4f19d60693135);}).catch(function(e){console.warn('zone_railway:',e.message);});})();</script>
+    <script>(function(){fetch('data/zone_urban_dense.geojson').then(function(r){if(!r.ok)throw new Error(r.status);return r.json();}).then(function(d){L.geoJSON(d,{style:function(){return{fillColor:'#AA00FF',color:'#7700CC',weight:1,fillOpacity:0.32}},onEachFeature:function(f,l){l.bindTooltip('🏙️ [3a] 핵심도심·산업 제외 (500m)');}}).addTo(feature_group_a5275360ff26610d0b64e9ad1a9d39db);}).catch(function(e){console.warn('zone_urban_dense:',e.message);});})();</script>
+    <script>(function(){fetch('data/zone_urban_resid.geojson').then(function(r){if(!r.ok)throw new Error(r.status);return r.json();}).then(function(d){L.geoJSON(d,{style:function(){return{fillColor:'#CC66FF',color:'#9933CC',weight:1,fillOpacity:0.32}},onEachFeature:function(f,l){l.bindTooltip('🏘️ [3b] 주거·취락 제외 (300m)');}}).addTo(feature_group_1bc1566bd8a26e13c0860617cf5ab6f1);}).catch(function(e){console.warn('zone_urban_resid:',e.message);});})();</script>
+    <script>(function(){fetch('data/zone_pipeline.geojson').then(function(r){if(!r.ok)throw new Error(r.status);return r.json();}).then(function(d){L.geoJSON(d,{style:function(){return{fillColor:'#FF00AA',color:'#CC0088',weight:1,fillOpacity:0.32}},onEachFeature:function(f,l){l.bindTooltip('🔩 [4] 파이프라인 제외 (0.5 km)');}}).addTo(feature_group_04b101a95b8cfc0ef930fae9f50a102e);}).catch(function(e){console.warn('zone_pipeline:',e.message);});})();</script>
+    <script>(function(){fetch('data/zone_comm.geojson').then(function(r){if(!r.ok)throw new Error(r.status);return r.json();}).then(function(d){L.geoJSON(d,{style:function(){return{fillColor:'#0088FF',color:'#0055CC',weight:1,fillOpacity:0.32}},onEachFeature:function(f,l){l.bindTooltip('📡 [5] 통신탑·기지국 제외 (0.5 km)');}}).addTo(feature_group_7078df93246e5e2f72256765fb841306);}).catch(function(e){console.warn('zone_comm:',e.message);});})();</script>
+    <script>(function(){fetch('data/zone_wind.geojson').then(function(r){if(!r.ok)throw new Error(r.status);return r.json();}).then(function(d){L.geoJSON(d,{style:function(){return{fillColor:'#00CCAA',color:'#009977',weight:1,fillOpacity:0.32}},onEachFeature:function(f,l){l.bindTooltip('💨 [6] 풍력발전기 제외 (0.5 km)');}}).addTo(feature_group_6ebda052444e07d60321a75fa5e94dbe);}).catch(function(e){console.warn('zone_wind:',e.message);});})();</script>
+    <script>(function(){fetch('data/zone_quarry.geojson').then(function(r){if(!r.ok)throw new Error(r.status);return r.json();}).then(function(d){L.geoJSON(d,{style:function(){return{fillColor:'#AA6600',color:'#774400',weight:1,fillOpacity:0.32}},onEachFeature:function(f,l){l.bindTooltip('⛏️ [7] 채석장·광산 제외 (1.0 km)');}}).addTo(feature_group_764bc9ed925201b5ac1bc19c9d2efed1);}).catch(function(e){console.warn('zone_quarry:',e.message);});})();</script>
+    <script>(function(){fetch('data/zone_geology.geojson').then(function(r){if(!r.ok)throw new Error(r.status);return r.json();}).then(function(d){L.geoJSON(d,{style:function(){return{fillColor:'#8B0000',color:'#660000',weight:1,fillOpacity:0.32}},onEachFeature:function(f,l){l.bindTooltip('🪨 [지질] 자성 암종 제외 (현무암·반려암·화산암류)');}}).addTo(feature_group_72d37cce7c1ad12d66314dd212ddee60);}).catch(function(e){console.warn('zone_geology:',e.message);});})();</script>
+    <script>(function(){fetch('data/zone_fault.geojson').then(function(r){if(!r.ok)throw new Error(r.status);return r.json();}).then(function(d){L.geoJSON(d,{style:function(){return{fillColor:'#CC4400',color:'#993300',weight:1,fillOpacity:0.32}},onEachFeature:function(f,l){l.bindTooltip('〰️ [지질] 단층 버퍼 제외 (500m)');}}).addTo(feature_group_91f0d8367f098a75666c6943977a8800);}).catch(function(e){console.warn('zone_fault:',e.message);});})();</script>
+    <script>(function(){fetch('data/gradient_low.geojson').then(function(r){if(!r.ok)throw new Error(r.status);return r.json();}).then(function(d){L.geoJSON(d,{style:function(){return{fillColor:'#B0B0B0',color:'#888888',weight:0.5,fillOpacity:0.42}},onEachFeature:function(f,l){var p=f.properties||{};var v=(p.variability_nT!=null)?p.variability_nT.toFixed(0):'-';var s=(p.score!=null)?p.score:'-';l.bindTooltip('▫️ [참고] 변동폭 P90-P10: <30 nT<br>P90-P10: '+v+' nT &nbsp;|&nbsp; 점수: '+s+'/10');}}).addTo(feature_group_6f6fd368b30a2f64a66a6b6e4f5f3b27);}).catch(function(e){console.warn('gradient_low:',e.message);});})();</script>
+    <script>(function(){fetch('data/gradient_mid_low.geojson').then(function(r){if(!r.ok)throw new Error(r.status);return r.json();}).then(function(d){L.geoJSON(d,{style:function(){return{fillColor:'#88CCEE',color:'#3399CC',weight:0.5,fillOpacity:0.42}},onEachFeature:function(f,l){var p=f.properties||{};var v=(p.variability_nT!=null)?p.variability_nT.toFixed(0):'-';var s=(p.score!=null)?p.score:'-';l.bindTooltip('▫️ [참고] 변동폭 P90-P10: 30~150 nT<br>P90-P10: '+v+' nT &nbsp;|&nbsp; 점수: '+s+'/10');}}).addTo(feature_group_46b8a5bccdb8bb676b667af4dd381663);}).catch(function(e){console.warn('gradient_mid_low:',e.message);});})();</script>
+    <script>(function(){fetch('data/gradient_optimal.geojson').then(function(r){if(!r.ok)throw new Error(r.status);return r.json();}).then(function(d){L.geoJSON(d,{style:function(){return{fillColor:'#2E8B57',color:'#1F6640',weight:0.5,fillOpacity:0.42}},onEachFeature:function(f,l){var p=f.properties||{};var v=(p.variability_nT!=null)?p.variability_nT.toFixed(0):'-';var s=(p.score!=null)?p.score:'-';l.bindTooltip('▫️ [참고] 변동폭 P90-P10: 150~400 nT<br>P90-P10: '+v+' nT &nbsp;|&nbsp; 점수: '+s+'/10');}}).addTo(feature_group_ab7e604189c44a35b2356cf5bd358ff6);}).catch(function(e){console.warn('gradient_optimal:',e.message);});})();</script>
+    <script>(function(){fetch('data/gradient_caution.geojson').then(function(r){if(!r.ok)throw new Error(r.status);return r.json();}).then(function(d){L.geoJSON(d,{style:function(){return{fillColor:'#DDAA00',color:'#AA7700',weight:0.5,fillOpacity:0.42}},onEachFeature:function(f,l){var p=f.properties||{};var v=(p.variability_nT!=null)?p.variability_nT.toFixed(0):'-';var s=(p.score!=null)?p.score:'-';l.bindTooltip('▫️ [참고] 변동폭 P90-P10: 400~800 nT<br>P90-P10: '+v+' nT &nbsp;|&nbsp; 점수: '+s+'/10');}}).addTo(feature_group_c1b6b754a86065ad482189e8be434aa1);}).catch(function(e){console.warn('gradient_caution:',e.message);});})();</script>
+    <script>(function(){fetch('data/maggrad_flat.geojson').then(function(r){if(!r.ok)throw new Error(r.status);return r.json();}).then(function(d){L.geoJSON(d,{style:function(){return{fillColor:'#1B7837',color:'#0E4720',weight:0.3,fillOpacity:0.5}},onEachFeature:function(f,l){var p=f.properties||{};var v=(p.grad_nT_km!=null)?p.grad_nT_km.toFixed(1):'-';var s=(p.score!=null)?p.score:'-';l.bindTooltip('🟩 |∇ΔT| < 5 nT/km — 매우 평탄 (10점)<br>|∇ΔT| = '+v+' nT/km &nbsp;|&nbsp; ⑤ 대표성 '+s+'/10');}}).addTo(feature_group_ac88063f69ab348db91458402f920f1f);}).catch(function(e){console.warn('maggrad_flat:',e.message);});})();</script>
+    <script>(function(){fetch('data/maggrad_gentle.geojson').then(function(r){if(!r.ok)throw new Error(r.status);return r.json();}).then(function(d){L.geoJSON(d,{style:function(){return{fillColor:'#A6DBA0',color:'#5AA55A',weight:0.3,fillOpacity:0.5}},onEachFeature:function(f,l){var p=f.properties||{};var v=(p.grad_nT_km!=null)?p.grad_nT_km.toFixed(1):'-';var s=(p.score!=null)?p.score:'-';l.bindTooltip('🟩 |∇ΔT| 5~15 nT/km — 양호<br>|∇ΔT| = '+v+' nT/km &nbsp;|&nbsp; ⑤ 대표성 '+s+'/10');}}).addTo(feature_group_dbe5aed91694a7a2bc97cb47ef5d0d96);}).catch(function(e){console.warn('maggrad_gentle:',e.message);});})();</script>
+    <script>(function(){fetch('data/maggrad_moderate.geojson').then(function(r){if(!r.ok)throw new Error(r.status);return r.json();}).then(function(d){L.geoJSON(d,{style:function(){return{fillColor:'#F7F7B0',color:'#C9C96A',weight:0.3,fillOpacity:0.5}},onEachFeature:function(f,l){var p=f.properties||{};var v=(p.grad_nT_km!=null)?p.grad_nT_km.toFixed(1):'-';var s=(p.score!=null)?p.score:'-';l.bindTooltip('🟨 |∇ΔT| 15~40 nT/km — 보통<br>|∇ΔT| = '+v+' nT/km &nbsp;|&nbsp; ⑤ 대표성 '+s+'/10');}}).addTo(feature_group_f6ba8e015b76e94d9afa2fab5706c83e);}).catch(function(e){console.warn('maggrad_moderate:',e.message);});})();</script>
+    <script>(function(){fetch('data/maggrad_steep.geojson').then(function(r){if(!r.ok)throw new Error(r.status);return r.json();}).then(function(d){L.geoJSON(d,{style:function(){return{fillColor:'#E08214',color:'#A55A08',weight:0.3,fillOpacity:0.5}},onEachFeature:function(f,l){var p=f.properties||{};var v=(p.grad_nT_km!=null)?p.grad_nT_km.toFixed(1):'-';var s=(p.score!=null)?p.score:'-';l.bindTooltip('🟧 |∇ΔT| 40~100 nT/km — 급변 (현장 검증)<br>|∇ΔT| = '+v+' nT/km &nbsp;|&nbsp; ⑤ 대표성 '+s+'/10');}}).addTo(feature_group_ff42659e910e06e009b23c735f823fb5);}).catch(function(e){console.warn('maggrad_steep:',e.message);});})();</script>
+    <script>(function(){fetch('data/maggrad_extreme.geojson').then(function(r){if(!r.ok)throw new Error(r.status);return r.json();}).then(function(d){L.geoJSON(d,{style:function(){return{fillColor:'#B2182B',color:'#7A0F1D',weight:0.3,fillOpacity:0.5}},onEachFeature:function(f,l){var p=f.properties||{};var v=(p.grad_nT_km!=null)?p.grad_nT_km.toFixed(1):'-';var s=(p.score!=null)?p.score:'-';l.bindTooltip('🟥 |∇ΔT| ≥ 100 nT/km — 극심 (정밀 자력측량)<br>|∇ΔT| = '+v+' nT/km &nbsp;|&nbsp; ⑤ 대표성 '+s+'/10');}}).addTo(feature_group_15bbb8d541157a82e3a677d097656c67);}).catch(function(e){console.warn('maggrad_extreme:',e.message);});})();</script>
+    <script>(function(){fetch('data/density_req_dense.geojson').then(function(r){if(!r.ok)throw new Error(r.status);return r.json();}).then(function(d){L.geoJSON(d,{style:function(){return{fillColor:'#67000D',color:'#3F0007',weight:0.3,fillOpacity:0.45}},onEachFeature:function(f,l){var p=f.properties||{};var sg=(p.sigma_nT!=null)?p.sigma_nT.toFixed(0):'-';var lr=(p.spacing_req!=null)?p.spacing_req.toFixed(0):'-';var ln=(p.spacing_now!=null)?p.spacing_now.toFixed(0):'-';var ck=(p.cover_km!=null)?p.cover_km.toFixed(0):'-';var sa=(p.site_area!=null)?p.site_area.toFixed(0):'-';var df=(p.deficit!=null)?p.deficit.toFixed(2):'-';var dr=(p.deficit_rel!=null)?p.deficit_rel.toFixed(2):'-';var est=(p.sigma_obs===0)?' <i>(자료 공백 — 중앙값 대체)</i>':'';l.bindTooltip('🎯 권장 간격 < 35 km — 조밀 배치 필요<br>자기복잡도 σ(반경 25 km) = '+sg+' nT'+est+'<br>권장 간격 '+lr+' km &nbsp;|&nbsp; 현 등가 간격 '+ln+' km'+'<br><span style="color:#888;">(측점 담당면적 '+sa+' km² 의 제곱근)</span>'+'<br><b>상대 부족도 '+dr+'</b> (1.0 = 전국 평균만큼 부족)'+'<br><span style="color:#888;">raw 충족도 '+df+' — 수준은 30점→80점 산술</span>'+'<br><span style="color:#888;">최근접 측점 '+ck+' km — 별개 지표</span>');}}).addTo(feature_group_de4185ca7dde50ad06636c465aa02ee1);}).catch(function(e){console.warn('density_req_dense:',e.message);});})();</script>
+    <script>(function(){fetch('data/density_req_mid.geojson').then(function(r){if(!r.ok)throw new Error(r.status);return r.json();}).then(function(d){L.geoJSON(d,{style:function(){return{fillColor:'#CB181D',color:'#8C1014',weight:0.3,fillOpacity:0.45}},onEachFeature:function(f,l){var p=f.properties||{};var sg=(p.sigma_nT!=null)?p.sigma_nT.toFixed(0):'-';var lr=(p.spacing_req!=null)?p.spacing_req.toFixed(0):'-';var ln=(p.spacing_now!=null)?p.spacing_now.toFixed(0):'-';var ck=(p.cover_km!=null)?p.cover_km.toFixed(0):'-';var sa=(p.site_area!=null)?p.site_area.toFixed(0):'-';var df=(p.deficit!=null)?p.deficit.toFixed(2):'-';var dr=(p.deficit_rel!=null)?p.deficit_rel.toFixed(2):'-';var est=(p.sigma_obs===0)?' <i>(자료 공백 — 중앙값 대체)</i>':'';l.bindTooltip('🎯 권장 간격 35~50 km<br>자기복잡도 σ(반경 25 km) = '+sg+' nT'+est+'<br>권장 간격 '+lr+' km &nbsp;|&nbsp; 현 등가 간격 '+ln+' km'+'<br><span style="color:#888;">(측점 담당면적 '+sa+' km² 의 제곱근)</span>'+'<br><b>상대 부족도 '+dr+'</b> (1.0 = 전국 평균만큼 부족)'+'<br><span style="color:#888;">raw 충족도 '+df+' — 수준은 30점→80점 산술</span>'+'<br><span style="color:#888;">최근접 측점 '+ck+' km — 별개 지표</span>');}}).addTo(feature_group_945e2df495e3b4bdff007c28f6f88400);}).catch(function(e){console.warn('density_req_mid:',e.message);});})();</script>
+    <script>(function(){fetch('data/density_req_coarse.geojson').then(function(r){if(!r.ok)throw new Error(r.status);return r.json();}).then(function(d){L.geoJSON(d,{style:function(){return{fillColor:'#FB6A4A',color:'#B04533',weight:0.3,fillOpacity:0.45}},onEachFeature:function(f,l){var p=f.properties||{};var sg=(p.sigma_nT!=null)?p.sigma_nT.toFixed(0):'-';var lr=(p.spacing_req!=null)?p.spacing_req.toFixed(0):'-';var ln=(p.spacing_now!=null)?p.spacing_now.toFixed(0):'-';var ck=(p.cover_km!=null)?p.cover_km.toFixed(0):'-';var sa=(p.site_area!=null)?p.site_area.toFixed(0):'-';var df=(p.deficit!=null)?p.deficit.toFixed(2):'-';var dr=(p.deficit_rel!=null)?p.deficit_rel.toFixed(2):'-';var est=(p.sigma_obs===0)?' <i>(자료 공백 — 중앙값 대체)</i>':'';l.bindTooltip('🎯 권장 간격 50~65 km<br>자기복잡도 σ(반경 25 km) = '+sg+' nT'+est+'<br>권장 간격 '+lr+' km &nbsp;|&nbsp; 현 등가 간격 '+ln+' km'+'<br><span style="color:#888;">(측점 담당면적 '+sa+' km² 의 제곱근)</span>'+'<br><b>상대 부족도 '+dr+'</b> (1.0 = 전국 평균만큼 부족)'+'<br><span style="color:#888;">raw 충족도 '+df+' — 수준은 30점→80점 산술</span>'+'<br><span style="color:#888;">최근접 측점 '+ck+' km — 별개 지표</span>');}}).addTo(feature_group_ac5df2c661a15910f5f6089c5789005a);}).catch(function(e){console.warn('density_req_coarse:',e.message);});})();</script>
+    <script>(function(){fetch('data/density_req_sparse.geojson').then(function(r){if(!r.ok)throw new Error(r.status);return r.json();}).then(function(d){L.geoJSON(d,{style:function(){return{fillColor:'#FEE0D2',color:'#C9AFA6',weight:0.3,fillOpacity:0.45}},onEachFeature:function(f,l){var p=f.properties||{};var sg=(p.sigma_nT!=null)?p.sigma_nT.toFixed(0):'-';var lr=(p.spacing_req!=null)?p.spacing_req.toFixed(0):'-';var ln=(p.spacing_now!=null)?p.spacing_now.toFixed(0):'-';var ck=(p.cover_km!=null)?p.cover_km.toFixed(0):'-';var sa=(p.site_area!=null)?p.site_area.toFixed(0):'-';var df=(p.deficit!=null)?p.deficit.toFixed(2):'-';var dr=(p.deficit_rel!=null)?p.deficit_rel.toFixed(2):'-';var est=(p.sigma_obs===0)?' <i>(자료 공백 — 중앙값 대체)</i>':'';l.bindTooltip('🎯 권장 간격 ≥ 65 km — 성김 허용<br>자기복잡도 σ(반경 25 km) = '+sg+' nT'+est+'<br>권장 간격 '+lr+' km &nbsp;|&nbsp; 현 등가 간격 '+ln+' km'+'<br><span style="color:#888;">(측점 담당면적 '+sa+' km² 의 제곱근)</span>'+'<br><b>상대 부족도 '+dr+'</b> (1.0 = 전국 평균만큼 부족)'+'<br><span style="color:#888;">raw 충족도 '+df+' — 수준은 30점→80점 산술</span>'+'<br><span style="color:#888;">최근접 측점 '+ck+' km — 별개 지표</span>');}}).addTo(feature_group_ef388fe2f1c06a5b04637797cba7b6f6);}).catch(function(e){console.warn('density_req_sparse:',e.message);});})();</script>
+    <script>(function(){fetch('data/density_gap_critical.geojson').then(function(r){if(!r.ok)throw new Error(r.status);return r.json();}).then(function(d){L.geoJSON(d,{style:function(){return{fillColor:'#54278F',color:'#331A56',weight:0.3,fillOpacity:0.45}},onEachFeature:function(f,l){var p=f.properties||{};var sg=(p.sigma_nT!=null)?p.sigma_nT.toFixed(0):'-';var lr=(p.spacing_req!=null)?p.spacing_req.toFixed(0):'-';var ln=(p.spacing_now!=null)?p.spacing_now.toFixed(0):'-';var ck=(p.cover_km!=null)?p.cover_km.toFixed(0):'-';var sa=(p.site_area!=null)?p.site_area.toFixed(0):'-';var df=(p.deficit!=null)?p.deficit.toFixed(2):'-';var dr=(p.deficit_rel!=null)?p.deficit_rel.toFixed(2):'-';var est=(p.sigma_obs===0)?' <i>(자료 공백 — 중앙값 대체)</i>':'';l.bindTooltip('🚨 크게 부족 — 보강 1순위 (전국 평균 부족의 1.4배 이상)<br>자기복잡도 σ(반경 25 km) = '+sg+' nT'+est+'<br>권장 간격 '+lr+' km &nbsp;|&nbsp; 현 등가 간격 '+ln+' km'+'<br><span style="color:#888;">(측점 담당면적 '+sa+' km² 의 제곱근)</span>'+'<br><b>상대 부족도 '+dr+'</b> (1.0 = 전국 평균만큼 부족)'+'<br><span style="color:#888;">raw 충족도 '+df+' — 수준은 30점→80점 산술</span>'+'<br><span style="color:#888;">최근접 측점 '+ck+' km — 별개 지표</span>');}}).addTo(feature_group_359c8992ef0059034986950cd6b1ecbf);}).catch(function(e){console.warn('density_gap_critical:',e.message);});})();</script>
+    <script>(function(){fetch('data/density_gap_short.geojson').then(function(r){if(!r.ok)throw new Error(r.status);return r.json();}).then(function(d){L.geoJSON(d,{style:function(){return{fillColor:'#807DBA',color:'#524F80',weight:0.3,fillOpacity:0.45}},onEachFeature:function(f,l){var p=f.properties||{};var sg=(p.sigma_nT!=null)?p.sigma_nT.toFixed(0):'-';var lr=(p.spacing_req!=null)?p.spacing_req.toFixed(0):'-';var ln=(p.spacing_now!=null)?p.spacing_now.toFixed(0):'-';var ck=(p.cover_km!=null)?p.cover_km.toFixed(0):'-';var sa=(p.site_area!=null)?p.site_area.toFixed(0):'-';var df=(p.deficit!=null)?p.deficit.toFixed(2):'-';var dr=(p.deficit_rel!=null)?p.deficit_rel.toFixed(2):'-';var est=(p.sigma_obs===0)?' <i>(자료 공백 — 중앙값 대체)</i>':'';l.bindTooltip('🟣 평균보다 부족 (1.0~1.4배)<br>자기복잡도 σ(반경 25 km) = '+sg+' nT'+est+'<br>권장 간격 '+lr+' km &nbsp;|&nbsp; 현 등가 간격 '+ln+' km'+'<br><span style="color:#888;">(측점 담당면적 '+sa+' km² 의 제곱근)</span>'+'<br><b>상대 부족도 '+dr+'</b> (1.0 = 전국 평균만큼 부족)'+'<br><span style="color:#888;">raw 충족도 '+df+' — 수준은 30점→80점 산술</span>'+'<br><span style="color:#888;">최근접 측점 '+ck+' km — 별개 지표</span>');}}).addTo(feature_group_d4444492dd69845828a2ebe246f81358);}).catch(function(e){console.warn('density_gap_short:',e.message);});})();</script>
+    <script>(function(){fetch('data/density_gap_mild.geojson').then(function(r){if(!r.ok)throw new Error(r.status);return r.json();}).then(function(d){L.geoJSON(d,{style:function(){return{fillColor:'#BCBDDC',color:'#8384A0',weight:0.3,fillOpacity:0.45}},onEachFeature:function(f,l){var p=f.properties||{};var sg=(p.sigma_nT!=null)?p.sigma_nT.toFixed(0):'-';var lr=(p.spacing_req!=null)?p.spacing_req.toFixed(0):'-';var ln=(p.spacing_now!=null)?p.spacing_now.toFixed(0):'-';var ck=(p.cover_km!=null)?p.cover_km.toFixed(0):'-';var sa=(p.site_area!=null)?p.site_area.toFixed(0):'-';var df=(p.deficit!=null)?p.deficit.toFixed(2):'-';var dr=(p.deficit_rel!=null)?p.deficit_rel.toFixed(2):'-';var est=(p.sigma_obs===0)?' <i>(자료 공백 — 중앙값 대체)</i>':'';l.bindTooltip('🟪 평균보다 양호 (0.7~1.0배)<br>자기복잡도 σ(반경 25 km) = '+sg+' nT'+est+'<br>권장 간격 '+lr+' km &nbsp;|&nbsp; 현 등가 간격 '+ln+' km'+'<br><span style="color:#888;">(측점 담당면적 '+sa+' km² 의 제곱근)</span>'+'<br><b>상대 부족도 '+dr+'</b> (1.0 = 전국 평균만큼 부족)'+'<br><span style="color:#888;">raw 충족도 '+df+' — 수준은 30점→80점 산술</span>'+'<br><span style="color:#888;">최근접 측점 '+ck+' km — 별개 지표</span>');}}).addTo(feature_group_994a5a1ddf4593e6f184acae4b0e3490);}).catch(function(e){console.warn('density_gap_mild:',e.message);});})();</script>
+    <script>(function(){fetch('data/density_gap_ok.geojson').then(function(r){if(!r.ok)throw new Error(r.status);return r.json();}).then(function(d){L.geoJSON(d,{style:function(){return{fillColor:'#EFEDF5',color:'#B9B7C4',weight:0.3,fillOpacity:0.45}},onEachFeature:function(f,l){var p=f.properties||{};var sg=(p.sigma_nT!=null)?p.sigma_nT.toFixed(0):'-';var lr=(p.spacing_req!=null)?p.spacing_req.toFixed(0):'-';var ln=(p.spacing_now!=null)?p.spacing_now.toFixed(0):'-';var ck=(p.cover_km!=null)?p.cover_km.toFixed(0):'-';var sa=(p.site_area!=null)?p.site_area.toFixed(0):'-';var df=(p.deficit!=null)?p.deficit.toFixed(2):'-';var dr=(p.deficit_rel!=null)?p.deficit_rel.toFixed(2):'-';var est=(p.sigma_obs===0)?' <i>(자료 공백 — 중앙값 대체)</i>':'';l.bindTooltip('⬜ 충분 — 평균보다 크게 양호 (<0.7배)<br>자기복잡도 σ(반경 25 km) = '+sg+' nT'+est+'<br>권장 간격 '+lr+' km &nbsp;|&nbsp; 현 등가 간격 '+ln+' km'+'<br><span style="color:#888;">(측점 담당면적 '+sa+' km² 의 제곱근)</span>'+'<br><b>상대 부족도 '+dr+'</b> (1.0 = 전국 평균만큼 부족)'+'<br><span style="color:#888;">raw 충족도 '+df+' — 수준은 30점→80점 산술</span>'+'<br><span style="color:#888;">최근접 측점 '+ck+' km — 별개 지표</span>');}}).addTo(feature_group_8e7505c58a48c72fbb0c9bc508d5620d);}).catch(function(e){console.warn('density_gap_ok:',e.message);});})();</script>
+    <script>(function(){fetch('data/grid_sample.geojson').then(function(r){return r.json();}).then(function(d){L.geoJSON(d,{pointToLayer:function(f,ll){return L.circleMarker(ll,{radius:2,color:'#888888',fillColor:'#AAAAAA',fillOpacity:0.3,weight:0});}}).addTo(feature_group_aa995e38e6db193e782eacb024cd6696);}).catch(function(e){console.warn('grid:',e.message);});})();</script>
+    <script>(function(){fetch('data/candidates_p1.geojson').then(function(r){return r.json();}).then(function(d){L.geoJSON(d,{pointToLayer:function(f,ll){return L.circleMarker(ll,{radius:7,color:'#CC0000',fillColor:'#FF0000',fillOpacity:0.85,weight:1.5});},onEachFeature:function(f,l){var p=f.properties;var vn=function(x){return(x===null||x===undefined||isNaN(+x))?'-':(+x).toFixed(1);};var lat=(p.lat!=null)?p.lat:f.geometry.coordinates[1];var lon=(p.lon!=null)?p.lon:f.geometry.coordinates[0];var html='<div style="font-family:sans-serif;font-size:12.5px;min-width:250px;">'+'<b style="color:#CC0000;">측정 후보지 #'+p.idx+'</b>&nbsp;'+'<span style="background:#FF0000;color:white;padding:1px 5px;border-radius:3px;font-size:11px;">최우선</span><br>'+'<hr style="margin:4px 0;">'+'<b>위도:</b> '+lat.toFixed(5)+'° N &nbsp; <b>경도:</b> '+lon.toFixed(5)+'° E<br>'+'<hr style="margin:4px 0;border-color:#ddd;">'+'<b>입지 점수: '+vn(p.score)+' / 100</b><br>'+'<span style="font-size:11.5px;color:#333;">'+'&nbsp;① 희소성: '+vn(p.s1)+' / 25<br>'+'&nbsp;② 지형 경사도: '+vn(p.s2)+' / 15 '+'<span style="color:#888;">(경사 '+vn(p.dem)+'°)</span><br>'+'&nbsp;③ 전력·철도 이격: '+vn(p.s3)+' / 15 '+'<span style="color:#888;">(전력 '+vn(p.dp)+'km, 철도 '+vn(p.dr)+'km)</span><br>'+'&nbsp;④ 인구 이격: '+vn(p.s4)+' / 15 '+'<span style="color:#888;">(도시 '+vn(p.du)+'km)</span><br>'+'&nbsp;⑤ 자기환경 대표성: '+vn(p.s5)+' / 10 '+'<span style="color:#888;">(|∇ΔT| '+vn(p.grad)+' nT/km)</span><br>'+'&nbsp;⑥ 암상 적합성: '+vn(p.s6)+' / 5<br>'+'&nbsp;<span style="color:#999;">⑦ 부지 지속성: 현장검토 / 10</span><br>'+'&nbsp;<span style="color:#999;">⑧ 관리 접근성: 현장검토 / 5</span>'+'</span>'+'<hr style="margin:4px 0;border-color:#ddd;">'+'<b style="font-size:11.5px;">관측망 밀도 설계 <span style="color:#888;font-weight:normal;">(별도 축)</span></b><br>'+'<span style="font-size:11.5px;color:#333;">'+'&nbsp;권역 자기복잡도 σ: '+vn(p.sig)+' nT'+((p.sigo===0)?' <span style="color:#a00;">(항공자력 공백 — 중앙값 대체)</span>':'')+'<br>'+'&nbsp;권장 측점 간격: '+vn(p.lreq)+' km &nbsp;|&nbsp; 현 등가 간격 '+vn(p.lnow)+' km<br>'+'&nbsp;상대 밀도 부족도: '+vn(p.dfr)+' <span style="color:#888;">(1.0 = 전국 평균만큼 부족)</span><br>'+'&nbsp;<span style="color:#888;">변동폭 P90-P10: '+vn(p.var)+' nT (참고)</span>'+'</span></div>';l.bindPopup(html,{maxWidth:270});l.bindTooltip('후보지 #'+p.idx+' P1 ('+lat.toFixed(4)+'°N, '+lon.toFixed(4)+'°E)');}}).addTo(feature_group_8f629de2e76528b6388c01f3e2e5dd94);}).catch(function(e){console.warn('candidates_p1:',e.message);});})();</script>
+    <script>(function(){fetch('data/candidates_p2.geojson').then(function(r){return r.json();}).then(function(d){L.geoJSON(d,{pointToLayer:function(f,ll){return L.circleMarker(ll,{radius:6,color:'#CC5500',fillColor:'#FF8800',fillOpacity:0.85,weight:1.5});},onEachFeature:function(f,l){var p=f.properties;var vn=function(x){return(x===null||x===undefined||isNaN(+x))?'-':(+x).toFixed(1);};var lat=(p.lat!=null)?p.lat:f.geometry.coordinates[1];var lon=(p.lon!=null)?p.lon:f.geometry.coordinates[0];var html='<div style="font-family:sans-serif;font-size:12.5px;min-width:250px;">'+'<b style="color:#CC5500;">측정 후보지 #'+p.idx+'</b>&nbsp;'+'<span style="background:#FF8800;color:white;padding:1px 5px;border-radius:3px;font-size:11px;">우선</span><br>'+'<hr style="margin:4px 0;">'+'<b>위도:</b> '+lat.toFixed(5)+'° N &nbsp; <b>경도:</b> '+lon.toFixed(5)+'° E<br>'+'<hr style="margin:4px 0;border-color:#ddd;">'+'<b>입지 점수: '+vn(p.score)+' / 100</b><br>'+'<span style="font-size:11.5px;color:#333;">'+'&nbsp;① 희소성: '+vn(p.s1)+' / 25<br>'+'&nbsp;② 지형 경사도: '+vn(p.s2)+' / 15 '+'<span style="color:#888;">(경사 '+vn(p.dem)+'°)</span><br>'+'&nbsp;③ 전력·철도 이격: '+vn(p.s3)+' / 15 '+'<span style="color:#888;">(전력 '+vn(p.dp)+'km, 철도 '+vn(p.dr)+'km)</span><br>'+'&nbsp;④ 인구 이격: '+vn(p.s4)+' / 15 '+'<span style="color:#888;">(도시 '+vn(p.du)+'km)</span><br>'+'&nbsp;⑤ 자기환경 대표성: '+vn(p.s5)+' / 10 '+'<span style="color:#888;">(|∇ΔT| '+vn(p.grad)+' nT/km)</span><br>'+'&nbsp;⑥ 암상 적합성: '+vn(p.s6)+' / 5<br>'+'&nbsp;<span style="color:#999;">⑦ 부지 지속성: 현장검토 / 10</span><br>'+'&nbsp;<span style="color:#999;">⑧ 관리 접근성: 현장검토 / 5</span>'+'</span>'+'<hr style="margin:4px 0;border-color:#ddd;">'+'<b style="font-size:11.5px;">관측망 밀도 설계 <span style="color:#888;font-weight:normal;">(별도 축)</span></b><br>'+'<span style="font-size:11.5px;color:#333;">'+'&nbsp;권역 자기복잡도 σ: '+vn(p.sig)+' nT'+((p.sigo===0)?' <span style="color:#a00;">(항공자력 공백 — 중앙값 대체)</span>':'')+'<br>'+'&nbsp;권장 측점 간격: '+vn(p.lreq)+' km &nbsp;|&nbsp; 현 등가 간격 '+vn(p.lnow)+' km<br>'+'&nbsp;상대 밀도 부족도: '+vn(p.dfr)+' <span style="color:#888;">(1.0 = 전국 평균만큼 부족)</span><br>'+'&nbsp;<span style="color:#888;">변동폭 P90-P10: '+vn(p.var)+' nT (참고)</span>'+'</span></div>';l.bindPopup(html,{maxWidth:270});l.bindTooltip('후보지 #'+p.idx+' P2 ('+lat.toFixed(4)+'°N, '+lon.toFixed(4)+'°E)');}}).addTo(feature_group_b5dd467118515d4c5dfc35229c211898);}).catch(function(e){console.warn('candidates_p2:',e.message);});})();</script>
+    <script>(function(){fetch('data/candidates_p3.geojson').then(function(r){return r.json();}).then(function(d){L.geoJSON(d,{pointToLayer:function(f,ll){return L.circleMarker(ll,{radius:5,color:'#008800',fillColor:'#00BB00',fillOpacity:0.85,weight:1.5});},onEachFeature:function(f,l){var p=f.properties;var vn=function(x){return(x===null||x===undefined||isNaN(+x))?'-':(+x).toFixed(1);};var lat=(p.lat!=null)?p.lat:f.geometry.coordinates[1];var lon=(p.lon!=null)?p.lon:f.geometry.coordinates[0];var html='<div style="font-family:sans-serif;font-size:12.5px;min-width:250px;">'+'<b style="color:#008800;">측정 후보지 #'+p.idx+'</b>&nbsp;'+'<span style="background:#00BB00;color:white;padding:1px 5px;border-radius:3px;font-size:11px;">일반</span><br>'+'<hr style="margin:4px 0;">'+'<b>위도:</b> '+lat.toFixed(5)+'° N &nbsp; <b>경도:</b> '+lon.toFixed(5)+'° E<br>'+'<hr style="margin:4px 0;border-color:#ddd;">'+'<b>입지 점수: '+vn(p.score)+' / 100</b><br>'+'<span style="font-size:11.5px;color:#333;">'+'&nbsp;① 희소성: '+vn(p.s1)+' / 25<br>'+'&nbsp;② 지형 경사도: '+vn(p.s2)+' / 15 '+'<span style="color:#888;">(경사 '+vn(p.dem)+'°)</span><br>'+'&nbsp;③ 전력·철도 이격: '+vn(p.s3)+' / 15 '+'<span style="color:#888;">(전력 '+vn(p.dp)+'km, 철도 '+vn(p.dr)+'km)</span><br>'+'&nbsp;④ 인구 이격: '+vn(p.s4)+' / 15 '+'<span style="color:#888;">(도시 '+vn(p.du)+'km)</span><br>'+'&nbsp;⑤ 자기환경 대표성: '+vn(p.s5)+' / 10 '+'<span style="color:#888;">(|∇ΔT| '+vn(p.grad)+' nT/km)</span><br>'+'&nbsp;⑥ 암상 적합성: '+vn(p.s6)+' / 5<br>'+'&nbsp;<span style="color:#999;">⑦ 부지 지속성: 현장검토 / 10</span><br>'+'&nbsp;<span style="color:#999;">⑧ 관리 접근성: 현장검토 / 5</span>'+'</span>'+'<hr style="margin:4px 0;border-color:#ddd;">'+'<b style="font-size:11.5px;">관측망 밀도 설계 <span style="color:#888;font-weight:normal;">(별도 축)</span></b><br>'+'<span style="font-size:11.5px;color:#333;">'+'&nbsp;권역 자기복잡도 σ: '+vn(p.sig)+' nT'+((p.sigo===0)?' <span style="color:#a00;">(항공자력 공백 — 중앙값 대체)</span>':'')+'<br>'+'&nbsp;권장 측점 간격: '+vn(p.lreq)+' km &nbsp;|&nbsp; 현 등가 간격 '+vn(p.lnow)+' km<br>'+'&nbsp;상대 밀도 부족도: '+vn(p.dfr)+' <span style="color:#888;">(1.0 = 전국 평균만큼 부족)</span><br>'+'&nbsp;<span style="color:#888;">변동폭 P90-P10: '+vn(p.var)+' nT (참고)</span>'+'</span></div>';l.bindPopup(html,{maxWidth:270});l.bindTooltip('후보지 #'+p.idx+' P3 ('+lat.toFixed(4)+'°N, '+lon.toFixed(4)+'°E)');}}).addTo(feature_group_01cb783149193fb3d0d6b90d695a5912);}).catch(function(e){console.warn('candidates_p3:',e.message);});})();</script>
+    <script>(function(){fetch('data/existing_sites.geojson').then(function(r){return r.json();}).then(function(d){L.geoJSON(d,{filter:function(f){return (f.properties.net||'superseded')==='target';},pointToLayer:function(f,ll){var icon=L.divIcon({html:'<div style="font-size:23px;line-height:1;text-shadow:1px 1px 2px rgba(0,0,0,0.4);">🎯</div>',className:'',iconAnchor:[11,11]});return L.marker(ll,{icon:icon});},onEachFeature:function(f,l){var p=f.properties;var vf=function(x,fmt){return(x===null||x===undefined)?'-':fmt(x);};var html='<div style="font-family:sans-serif;font-size:12.5px;min-width:260px;">'+'<b style="color:#D4A017;">🎯 기존 측정점: '+p.name+'</b>'+((p.net==='superseded')?'<br><span style="color:#a00;font-size:11px;">옛 위치 — 현 관측망은 '+(p.net_of||'-')+' (밀도 계산에서 제외)</span>':'')+((p.net==='other')?'<br><span style="color:#666;font-size:11px;">저수지(제방) 설치 — 선점 대상 제외</span>':'')+'<hr style="margin:4px 0;">'+'<b>위도:</b> '+p.lat.toFixed(6)+'° N &nbsp; <b>경도:</b> '+p.lon.toFixed(6)+'° E<br>'+'<b>주소:</b> <span style="font-size:11px;">'+(p.address||'-')+'</span><br>'+'<hr style="margin:4px 0;border-color:#ddd;">'+'<b>최초설치:</b> '+(p.inst_year?p.inst_year+'년':'-')+' &nbsp; <b>최신관측:</b> '+p.obs_year+'년<br>'+'<b>표고:</b> '+vf(p.elev,function(x){return x.toFixed(1)+' m'})+'<br>'+'<hr style="margin:4px 0;border-color:#ddd;">'+'<b>측정값 ('+p.obs_year+'년)</b><br>'+'<span style="font-size:11.5px;color:#333;">'+'&nbsp;편각: '+vf(p.decl,function(x){return x.toFixed(4)+'°'})+'<br>'+'&nbsp;복각: '+vf(p.incl,function(x){return x.toFixed(4)+'°'})+'<br>'+'&nbsp;총자력: '+vf(p.total,function(x){return x.toLocaleString(undefined,{minimumFractionDigits:1,maximumFractionDigits:1})+' nT';})+'</span></div>';l.bindPopup(html,{maxWidth:290});l.bindTooltip('🎯 '+p.name+' ('+p.obs_year+'년 관측)');}}).addTo(feature_group_560bd0e906b0e47852914db084d17b8d);}).catch(function(e){console.warn('existing_sites:',e.message);});})();</script>
+    <script>(function(){fetch('data/existing_sites.geojson').then(function(r){return r.json();}).then(function(d){L.geoJSON(d,{filter:function(f){return (f.properties.net||'superseded')==='other';},pointToLayer:function(f,ll){var icon=L.divIcon({html:'<div style="font-size:21px;line-height:1;text-shadow:1px 1px 2px rgba(0,0,0,0.4);">⭐</div>',className:'',iconAnchor:[11,11]});return L.marker(ll,{icon:icon});},onEachFeature:function(f,l){var p=f.properties;var vf=function(x,fmt){return(x===null||x===undefined)?'-':fmt(x);};var html='<div style="font-family:sans-serif;font-size:12.5px;min-width:260px;">'+'<b style="color:#8B4513;">⭐ 기존 측정점: '+p.name+'</b>'+((p.net==='superseded')?'<br><span style="color:#a00;font-size:11px;">옛 위치 — 현 관측망은 '+(p.net_of||'-')+' (밀도 계산에서 제외)</span>':'')+((p.net==='other')?'<br><span style="color:#666;font-size:11px;">저수지(제방) 설치 — 선점 대상 제외</span>':'')+'<hr style="margin:4px 0;">'+'<b>위도:</b> '+p.lat.toFixed(6)+'° N &nbsp; <b>경도:</b> '+p.lon.toFixed(6)+'° E<br>'+'<b>주소:</b> <span style="font-size:11px;">'+(p.address||'-')+'</span><br>'+'<hr style="margin:4px 0;border-color:#ddd;">'+'<b>최초설치:</b> '+(p.inst_year?p.inst_year+'년':'-')+' &nbsp; <b>최신관측:</b> '+p.obs_year+'년<br>'+'<b>표고:</b> '+vf(p.elev,function(x){return x.toFixed(1)+' m'})+'<br>'+'<hr style="margin:4px 0;border-color:#ddd;">'+'<b>측정값 ('+p.obs_year+'년)</b><br>'+'<span style="font-size:11.5px;color:#333;">'+'&nbsp;편각: '+vf(p.decl,function(x){return x.toFixed(4)+'°'})+'<br>'+'&nbsp;복각: '+vf(p.incl,function(x){return x.toFixed(4)+'°'})+'<br>'+'&nbsp;총자력: '+vf(p.total,function(x){return x.toLocaleString(undefined,{minimumFractionDigits:1,maximumFractionDigits:1})+' nT';})+'</span></div>';l.bindPopup(html,{maxWidth:290});l.bindTooltip('⭐ '+p.name+' ('+p.obs_year+'년 관측)');}}).addTo(feature_group_86237282c24c280f2f0fb48c6f0af95c);}).catch(function(e){console.warn('existing_sites:',e.message);});})();</script>
+    <script>(function(){fetch('data/existing_sites.geojson').then(function(r){return r.json();}).then(function(d){L.geoJSON(d,{filter:function(f){return (f.properties.net||'superseded')==='superseded';},pointToLayer:function(f,ll){var icon=L.divIcon({html:'<div style="font-size:17px;line-height:1;text-shadow:1px 1px 2px rgba(0,0,0,0.4);">▫️</div>',className:'',iconAnchor:[11,11]});return L.marker(ll,{icon:icon});},onEachFeature:function(f,l){var p=f.properties;var vf=function(x,fmt){return(x===null||x===undefined)?'-':fmt(x);};var html='<div style="font-family:sans-serif;font-size:12.5px;min-width:260px;">'+'<b style="color:#888888;">▫️ 기존 측정점: '+p.name+'</b>'+((p.net==='superseded')?'<br><span style="color:#a00;font-size:11px;">옛 위치 — 현 관측망은 '+(p.net_of||'-')+' (밀도 계산에서 제외)</span>':'')+((p.net==='other')?'<br><span style="color:#666;font-size:11px;">저수지(제방) 설치 — 선점 대상 제외</span>':'')+'<hr style="margin:4px 0;">'+'<b>위도:</b> '+p.lat.toFixed(6)+'° N &nbsp; <b>경도:</b> '+p.lon.toFixed(6)+'° E<br>'+'<b>주소:</b> <span style="font-size:11px;">'+(p.address||'-')+'</span><br>'+'<hr style="margin:4px 0;border-color:#ddd;">'+'<b>최초설치:</b> '+(p.inst_year?p.inst_year+'년':'-')+' &nbsp; <b>최신관측:</b> '+p.obs_year+'년<br>'+'<b>표고:</b> '+vf(p.elev,function(x){return x.toFixed(1)+' m'})+'<br>'+'<hr style="margin:4px 0;border-color:#ddd;">'+'<b>측정값 ('+p.obs_year+'년)</b><br>'+'<span style="font-size:11.5px;color:#333;">'+'&nbsp;편각: '+vf(p.decl,function(x){return x.toFixed(4)+'°'})+'<br>'+'&nbsp;복각: '+vf(p.incl,function(x){return x.toFixed(4)+'°'})+'<br>'+'&nbsp;총자력: '+vf(p.total,function(x){return x.toLocaleString(undefined,{minimumFractionDigits:1,maximumFractionDigits:1})+' nT';})+'</span></div>';l.bindPopup(html,{maxWidth:290});l.bindTooltip('▫️ '+p.name+' ('+p.obs_year+'년 관측)');}}).addTo(feature_group_7b36494d25269131e244737fbadf093d);}).catch(function(e){console.warn('existing_sites:',e.message);});})();</script>
+    
+    <div id="legend-panel" style="
+        position:fixed; bottom:30px; left:30px; width:280px;
+        background:rgba(255,255,255,0.96); border:2px solid #555;
+        z-index:9999; padding:12px 14px; border-radius:8px;
+        font-family:sans-serif; font-size:11.5px; line-height:1.65;
+        box-shadow:2px 2px 8px rgba(0,0,0,0.25);">
+      <b style="font-size:13px;">🗺️ 대한민국 지구자기장 모델<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;측정 입지 선정</b>
+      <hr style="margin:6px 0;border-color:#ccc;">
+      <b>▸ 제외 구역</b><br>
+      <span style="background:#FF3300;display:inline-block;width:12px;height:12px;opacity:0.8;vertical-align:middle;margin-right:4px;"></span>[1] 고압철탑·송전탑 1.0 km<br>
+      <span style="background:#FF7700;display:inline-block;width:12px;height:12px;opacity:0.8;vertical-align:middle;margin-right:4px;"></span>[2] 철도 5.0 km<br>
+      <span style="background:#AA00FF;display:inline-block;width:12px;height:12px;opacity:0.8;vertical-align:middle;margin-right:4px;"></span>[3a] 핵심도심·산업 500m<br>
+      <span style="background:#CC66FF;display:inline-block;width:12px;height:12px;opacity:0.8;vertical-align:middle;margin-right:4px;"></span>[3b] 주거·취락 300m<br>
+      <span style="background:#FF00AA;display:inline-block;width:12px;height:12px;opacity:0.8;vertical-align:middle;margin-right:4px;"></span>[4] 파이프라인 0.5 km<br>
+      <span style="background:#0088FF;display:inline-block;width:12px;height:12px;opacity:0.8;vertical-align:middle;margin-right:4px;"></span>[5] 통신탑·기지국 0.5 km<br>
+      <span style="background:#00CCAA;display:inline-block;width:12px;height:12px;opacity:0.8;vertical-align:middle;margin-right:4px;"></span>[6] 풍력발전기 0.5 km<br>
+      <span style="background:#AA6600;display:inline-block;width:12px;height:12px;opacity:0.8;vertical-align:middle;margin-right:4px;"></span>[7] 채석장·광산 1.0 km<br>
+      <span style="color:#666;font-size:10.5px;">[8] 자기이상 하드 제외 <b>해제</b> — 구배 점수로만 반영 *</span><br>
+      <span style="background:#8B0000;display:inline-block;width:12px;height:12px;opacity:0.8;vertical-align:middle;margin-right:4px;"></span>[지질] 자성 암종 직접 제외 †<br>
+      <span style="background:#CC4400;display:inline-block;width:12px;height:12px;opacity:0.8;vertical-align:middle;margin-right:4px;"></span>[지질] 단층 0.5 km 버퍼 †<br>
+      <hr style="margin:6px 0;border-color:#ccc;">
+      <b>▸ ⑤ 자기환경 대표성 — 국소 공간구배</b><br>
+      <span style="color:#666;font-size:10.5px;">|∇ΔT| (nT/km) · 저구배가 좋다 ‡<br>
+      (레이어 컨트롤에서 활성화)</span><br>
+      <span style="background:#1B7837;display:inline-block;width:12px;height:12px;opacity:0.8;vertical-align:middle;margin-right:4px;"></span>&lt;5 nT/km → 10점 (매우 평탄) ★<br>
+      <span style="background:#A6DBA0;display:inline-block;width:12px;height:12px;opacity:0.8;vertical-align:middle;margin-right:4px;"></span>5~15 → 양호<br>
+      <span style="background:#F7F7B0;display:inline-block;width:12px;height:12px;opacity:0.8;vertical-align:middle;margin-right:4px;"></span>15~40 → 보통<br>
+      <span style="background:#E08214;display:inline-block;width:12px;height:12px;opacity:0.8;vertical-align:middle;margin-right:4px;"></span>40~100 → 급변 (현장 검증)<br>
+      <span style="background:#B2182B;display:inline-block;width:12px;height:12px;opacity:0.8;vertical-align:middle;margin-right:4px;"></span>≥100 → 극심 (정밀 자력측량)<br>
+      <hr style="margin:6px 0;border-color:#ccc;">
+      <b>▸ 관측망 밀도 설계 (Neyman 배분)</b><br>
+      <span style="color:#666;font-size:10.5px;">권역 자기복잡도 σ(반경 25 km) ∝ 권장 밀도 §<br>
+      총 80점(현 30 + 신규 50) · 균등 배치라면 36.8 km<br>
+      <b>권역 간 비는 총점수와 무관</b> — 절대 km 는 잠정 설계비 ‖</span><br>
+      <span style="background:#67000D;display:inline-block;width:12px;height:12px;opacity:0.8;vertical-align:middle;margin-right:4px;"></span>권장 간격 &lt;35 km — 조밀 필요<br>
+      <span style="background:#CB181D;display:inline-block;width:12px;height:12px;opacity:0.8;vertical-align:middle;margin-right:4px;"></span>35~50 km<br>
+      <span style="background:#FB6A4A;display:inline-block;width:12px;height:12px;opacity:0.8;vertical-align:middle;margin-right:4px;"></span>50~65 km<br>
+      <span style="background:#FEE0D2;display:inline-block;width:12px;height:12px;opacity:0.8;vertical-align:middle;margin-right:4px;"></span>≥65 km — 성김 허용<br>
+      <span style="color:#666;font-size:10.5px;">상대 부족도 = (현 등가 간격 ÷ 권장 간격)<br>
+      ÷ 균일부족선 √(80/30) = 1.633 &nbsp;→&nbsp; <b>1.0 = 전국 평균만큼 부족</b><br>
+      현 등가 간격 = 관측망 30점의 √담당면적 (이산 보로노이) ‡‡</span><br>
+      <span style="background:#54278F;display:inline-block;width:12px;height:12px;opacity:0.8;vertical-align:middle;margin-right:4px;"></span>≥1.4 크게 부족 — 보강 1순위<br>
+      <span style="background:#807DBA;display:inline-block;width:12px;height:12px;opacity:0.8;vertical-align:middle;margin-right:4px;"></span>1.0~1.4 평균보다 부족<br>
+      <span style="background:#BCBDDC;display:inline-block;width:12px;height:12px;opacity:0.8;vertical-align:middle;margin-right:4px;"></span>0.7~1.0 평균보다 양호<br>
+      <span style="background:#EFEDF5;display:inline-block;width:12px;height:12px;opacity:0.8;vertical-align:middle;margin-right:4px;"></span>&lt;0.7 충분<br>
+      <hr style="margin:6px 0;border-color:#ccc;">
+      <b>▸ 측정 후보지 (총 178개)</b><br>
+      <span style="background:#FF0000;display:inline-block;width:12px;height:12px;border-radius:50%;opacity:0.85;vertical-align:middle;margin-right:4px;"></span>1등급 최우선 (데이터 공백): 62개<br>
+      <span style="background:#FF8800;display:inline-block;width:12px;height:12px;border-radius:50%;opacity:0.85;vertical-align:middle;margin-right:4px;"></span>2등급 우선: 57개<br>
+      <span style="background:#00BB00;display:inline-block;width:12px;height:12px;border-radius:50%;opacity:0.85;vertical-align:middle;margin-right:4px;"></span>3등급 일반: 59개<br>
+      <hr style="margin:6px 0;border-color:#ccc;">
+      <b>▸ 기존 측정점 — 1등 지자기점 관측망 30점</b><br>
+      <span style="color:#666;font-size:10.5px;">survey_review.html 과 같은 명단</span><br>
+      <span style="display:inline-block;vertical-align:middle;margin-right:4px;">🎯</span>선점 대상 16점<br>
+      <span style="display:inline-block;vertical-align:middle;margin-right:4px;">⭐</span>기타 14점 <span style="color:#666;">(저수지·제방 설치)</span><br>
+      <span style="display:inline-block;vertical-align:middle;margin-right:4px;">▫️</span>옛 위치 3점 <span style="color:#666;">(관측망·밀도계산 제외) ¶</span><br>
+      <span style="color:#666;font-size:10.5px;">좌표: 30점 대조표 <b>(출처 확인 필요)</b> ¶¶</span><br>
+      <hr style="margin:6px 0;border-color:#ccc;">
+      <small style="color:#555;">
+        격자 간격: 10 km | 좌표계: WGS84/EPSG:5179<br>
+        데이터: OpenStreetMap (Overpass API)<br>
+        * <b>종전의 「P90-P10 &gt;800 nT 조건부 제외」는 2026-08-19</b><br>
+        &nbsp;&nbsp;<b>해제됐다.</b> 후보를 걸러내지 않고 ⑤ 구배 점수로만<br>
+        &nbsp;&nbsp;반영하며, 배제 판단은 현장 정밀 자력측량에 넘긴다.<br>
+        &nbsp;&nbsp;(재실행 결과 800 nT 초과 셀 20개에 애초에 후보가<br>
+        &nbsp;&nbsp;없어 하드 제외는 실제로 아무것도 걸러내지 않았다)<br>
+        ‡ 구배가 크면 그 지점의 값이 주변을 대표하지<br>
+        &nbsp;&nbsp;못하고 2.8 km 격자 기반 지각장 보정도<br>
+        &nbsp;&nbsp;빗나간다 → 측점은 조용한 자리에.<br>
+        ¶¶ 좌표는 30점 대조표(지점코드 1-1~1-30)를 따랐다.<br>
+        &nbsp;&nbsp;&nbsp;<b>출처 3항목(원본파일명·작성일·문서번호)이</b><br>
+        &nbsp;&nbsp;&nbsp;<b>미기재</b>라 「원장·정본」으로 부르지 않는다.<br>
+        &nbsp;&nbsp;&nbsp;확인된 것은 내부 정합성과, 저장소의 '10~'19<br>
+        &nbsp;&nbsp;&nbsp;관측현황과 점의번호 30/30 일치(같은 문서계열)<br>
+        &nbsp;&nbsp;&nbsp;까지다. 구 파일('10~'19)에는<br>
+        &nbsp;&nbsp;&nbsp;<b>주소는 같은데 좌표만 틀린</b> 전사 오류가 있어<br>
+        &nbsp;&nbsp;&nbsp;대조표로 교정했다 — 서산 52.0 km(남양 값이<br>
+        &nbsp;&nbsp;&nbsp;복사돼 두 점이 겹쳐 있었다) · 남양 3.6 km ·<br>
+        &nbsp;&nbsp;&nbsp;와도 1.45 km. 22~25 성과표 15점은 그쪽이<br>
+        &nbsp;&nbsp;&nbsp;최신이라 손대지 않는다(포천·여주·양산의<br>
+        &nbsp;&nbsp;&nbsp;대조표 대비 차이는 주소부터 다른 실제 이설).<br>
+        ‡‡ 각 국토 격자셀을 가장 가까운 측점에 배정해<br>
+        &nbsp;&nbsp;&nbsp;담당면적을 구하고 그 제곱근을 간격으로 쓴다.<br>
+        &nbsp;&nbsp;&nbsp;종전 「최근접거리 × 2」는 측점 위에서 0 이 되어<br>
+        &nbsp;&nbsp;&nbsp;권장 간격과 나눌 수 없었다(2026-08-27 폐기).<br>
+        &nbsp;&nbsp;&nbsp;raw 충족도의 수준은 30점→80점이라는<br>
+        &nbsp;&nbsp;&nbsp;산술이 정하므로, 등급은 균일부족선으로 나눈 <b>상대</b><br>
+        &nbsp;&nbsp;&nbsp;<b>부족도</b>에 매긴다 — 지도의 물음은 「어디가 더<br>
+        &nbsp;&nbsp;&nbsp;부족한가」이지 「부족한가」가 아니다.<br>
+        ‖ 배분 밀도 ρ ∝ σ 이고 간격 L = 1/√ρ 이므로<br>
+        &nbsp;&nbsp;L ∝ 1/√N — 총 측점 수를 바꾸면 전국이 같은<br>
+        &nbsp;&nbsp;배율로 늘거나 줄 뿐 <b>권역 간 비는 불변</b>이다.<br>
+        &nbsp;&nbsp;다만 그것이 「확정 사실」을 뜻하지는 않는다 —<br>
+        &nbsp;&nbsp;자료 공백(σ 결측)과 미검증 Neyman 가정 위의<br>
+        &nbsp;&nbsp;<b>잠정 설계비</b>다. 절대 km·부족도는 더욱 잠정치.<br>
+        ¶ 경주(2015)·임계(2016)·언양(2022)은 각각 영천·<br>
+        &nbsp;&nbsp;삼척·양산으로 대체된 옛 위치다. 앞 둘은 현<br>
+        &nbsp;&nbsp;측점에서 23·31 km 떨어져 있어 관측망에 세면<br>
+        &nbsp;&nbsp;경북·강원 공백이 실제보다 작게 나온다.<br>
+        § 지각장이 복잡한 권역일수록 한 점의 대표성이<br>
+        &nbsp;&nbsp;낮아 더 많은 점으로 평균해야 한다 →<br>
+        &nbsp;&nbsp;권역은 조밀하게. 두 축은 「복잡한 권역에<br>
+        &nbsp;&nbsp;점을 더 두되 각 점은 그 안의 조용한<br>
+        &nbsp;&nbsp;자리에」로 합쳐진다.<br>
+        &nbsp;&nbsp;⚠ Neyman 배분은 이 연구의 제안이며<br>
+        &nbsp;&nbsp;해외 선례의 인용이 아니다.<br>
+        † 수치지질도(1:250,000, KIGAM): 화산암류·<br>
+        &nbsp;&nbsp;자성광물 분포지역·광화대·단층·관입암<br>
+        &nbsp;&nbsp;경계부·전도성 퇴적층 — 국지 자기이상<br>
+        &nbsp;&nbsp;및 유도전류 왜곡 사전 판별용.<br>
+        ⚠ 지질도는 도상 기반 1차 판별자료.<br>
+        &nbsp;&nbsp;최종 확정은 현장 자력탐사 및<br>
+        &nbsp;&nbsp;주변 총자력 변화량 검증 후 확정.
+      </small>
+    </div>
+    
+    
+    <div id="map-title" style="
+        position:fixed; top:10px; left:50%; transform:translateX(-50%);
+        z-index:9999; background:rgba(255,255,255,0.93);
+        padding:8px 22px; border-radius:6px; border:1px solid #999;
+        font-family:sans-serif; font-size:15px; font-weight:bold;
+        box-shadow:1px 1px 5px rgba(0,0,0,0.2);">
+      🧭 대한민국 지구자기장 총자력 측정 입지 선정 지도
+    </div>
+    
+    
+    <div id="scoring-panel" style="
+        position:fixed; bottom:30px; right:20px; width:290px;
+        background:rgba(255,255,255,0.96); border:2px solid #446;
+        z-index:9999; padding:11px 13px; border-radius:8px;
+        font-family:sans-serif; font-size:11px; line-height:1.65;
+        box-shadow:2px 2px 8px rgba(0,0,0,0.22);">
+      <b style="font-size:12.5px;">📊 입지 점수 산정 기준</b>
+      <hr style="margin:5px 0;border-color:#ccc;">
+      <table style="width:100%;border-collapse:collapse;font-size:10.5px;">
+        <tr style="border-bottom:1px solid #ddd;">
+          <th style="text-align:left;padding:2px;">평가 항목</th>
+          <th style="text-align:left;padding:2px;">세부 지표</th>
+          <th style="text-align:center;padding:2px;">배점</th>
+          <th style="text-align:center;padding:2px;">산정</th>
+        </tr>
+        <tr><td rowspan="2">공간 대표성</td>
+            <td>① 격자 데이터 희소성</td>
+            <td style="text-align:center;">25</td>
+            <td style="text-align:center;">✅</td></tr>
+        <tr><td>② 지형 경사도</td>
+            <td style="text-align:center;">15</td>
+            <td style="text-align:center;">✅</td></tr>
+        <tr style="border-top:1px solid #eee;">
+            <td rowspan="2">환경 정온도</td>
+            <td>③ 전력/철도 이격도</td>
+            <td style="text-align:center;">15</td>
+            <td style="text-align:center;">✅</td></tr>
+        <tr><td>④ 인구 밀집 이격도</td>
+            <td style="text-align:center;">15</td>
+            <td style="text-align:center;">✅</td></tr>
+        <tr style="border-top:1px solid #eee;">
+            <td rowspan="2">지질 안정성</td>
+            <td>⑤ 자기환경 대표성<br>&nbsp;&nbsp;&nbsp;&nbsp;|∇ΔT| 국소 공간구배</td>
+            <td style="text-align:center;">10</td>
+            <td style="text-align:center;">✅</td></tr>
+        <tr><td>⑥ 암상 적합성</td>
+            <td style="text-align:center;">5</td>
+            <td style="text-align:center;">✅</td></tr>
+        <tr style="border-top:1px solid #eee;">
+            <td rowspan="2">운영 인프라</td>
+            <td style="color:#888;">⑦ 부지 지속성</td>
+            <td style="text-align:center;color:#888;">10</td>
+            <td style="text-align:center;color:#888;">※</td></tr>
+        <tr><td style="color:#888;">⑧ 관리 접근성</td>
+            <td style="text-align:center;color:#888;">5</td>
+            <td style="text-align:center;color:#888;">※</td></tr>
+      </table>
+      <hr style="margin:5px 0;border-color:#ccc;">
+      <span style="color:#444;font-size:10.5px;">
+      <b>산정 방식:</b><br>
+      ① 후보점 간 평균 이격 거리 역산 (KDTree K=5)<br>
+      ② 중심+4방향(5km) 표고 → 중앙차분 경사도(°) (Open-Elevation)<br>
+      ③ log(전력·철도 이격 거리) 정규화<br>
+      ④ log(도시·주거 이격 거리) 정규화<br>
+      ⑤ 자기환경 대표성 — 항공자력 국소 공간구배<br>
+      &nbsp;&nbsp;|∇ΔT| = KIGAM 1.5분 격자 중앙차분 (nT/km)<br>
+      &nbsp;&nbsp;&lt;5→10점(평탄) | 10→8.9 | 15→7.4 | 25→5.2<br>
+      &nbsp;&nbsp;40→3.3 | 100→1.0 | 180→0.4 (연속 곡선)<br>
+      &nbsp;&nbsp;데이터 미취득→6점(보수적 중립값)<br>
+      &nbsp;&nbsp;<b>저구배가 높은 점수</b> — 구배가 크면 측정값이 주변을<br>
+      &nbsp;&nbsp;대표하지 못하고 2.8 km 격자 지각장 보정도 빗나감<br>
+      &nbsp;&nbsp;<span style="color:#a00;">⚠ 근거는 물리 추론과 IAGA 관행이며,<br>
+      &nbsp;&nbsp;현 측점 잔차로는 검증되지 않았다(r=-0.22, p=0.45).<br>
+      &nbsp;&nbsp;편각 잔차를 방위 기준 계통오차가 덮고 있어 검정력<br>
+      &nbsp;&nbsp;부족. 반면 권역 축은 r=+0.44, p=0.10로 방향 일치.</span><br>
+      ⑥ 암상 적합성: 수치지질도(1:250,000)<br>
+      &nbsp;&nbsp;🚫 사전 필터: 자성 암종 폴리곤 내부·단층 500m 이내 제외<br>
+      &nbsp;&nbsp;✅ 점수화: log(자성암종 경계 거리) × 0.5<br>
+      &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;+ log(단층 버퍼 경계 거리) × 0.5 → 5점<br>
+      ⑦ 부지 지속성: 최종 선정 후 현장·지도 육안 확인<br>
+      ⑧ 관리 접근성: 최종 선정 후 도로망 지도 확인<br>
+      <br>
+      가용 항목 합산 → 100점 정규화 (최대 85점)<br>
+      <br>
+      <b>[별도 축] 관측망 밀도 설계 — Neyman 배분</b><br>
+      &nbsp;&nbsp;권역 자기복잡도 σ(반경 25 km, 추세제거 표준편차)<br>
+      &nbsp;&nbsp;n_h ∝ A_h·σ_h → 밀도 ρ ∝ σ → 권장 간격 L = 1/√ρ<br>
+      &nbsp;&nbsp;현 등가 간격 = <b>1등 지자기점 관측망 30점</b>(명목 30,<br>
+      &nbsp;&nbsp;survey_review.html 과 같은 명단)의 <b>√담당면적</b> — 국토<br>
+      &nbsp;&nbsp;격자 위 이산 보로노이. 최근접거리 × 2 는 측점 위에서 0 이<br>
+      &nbsp;&nbsp;되어 권장 간격과 나눌 수 없으므로 폐기(2026-08-27).<br>
+      &nbsp;&nbsp;목표 80점 = 현 관측망 30 + Track C 신규 50 —<br>
+      &nbsp;&nbsp;<b>분모와 분자를 같은 모집단</b>으로 맞춘 것. LMM 투입 16점은<br>
+      &nbsp;&nbsp;「그중 현재 모델에 들어간 자료」이지 관측망이 아니다.<br>
+      &nbsp;&nbsp;좌표는 <b>30점 대조표(출처 확인 필요)</b>를 따랐다 — 구 파일의<br>
+      &nbsp;&nbsp;전사 오류(서산 52.0 · 남양 3.6 · 와도 1.45 km)를 교정.<br>
+      &nbsp;&nbsp;<span style="color:#a00;">⚠ 권역 간 비는 N 과 무관하나, 그것이 「확정 사실」을<br>
+      &nbsp;&nbsp;뜻하지는 않는다 — 자료 공백과 미검증 Neyman 가정 위의<br>
+      &nbsp;&nbsp;<b>잠정 설계비</b>다. 절대 km·부족도는 더욱 잠정치.</span><br>
+      &nbsp;&nbsp;점수에 합산하지 않는다 — <b>어디를 조밀하게</b>는<br>
+      &nbsp;&nbsp;관측망 설계이고, <b>그 안 어디에</b>가 입지 점수다<br>
+      &nbsp;&nbsp;⚠ 배분 규칙은 이 연구의 제안이며 선례 인용이 아님<br>
+      </span>
+      <hr style="margin:5px 0;border-color:#ccc;">
+      <span style="color:#555;font-size:10.5px;">
+      🔴 상위 34% → 1등급 최우선<br>
+      🟠 34~67% → 2등급 우선<br>
+      🟢 하위 33% → 3등급 일반<br>
+      <span style="color:#999;">✅ 산정완료 &nbsp; ⚠ KIGAM 필요 &nbsp; ※ 현장확인</span>
+      </span>
+    </div>
+    
+    
+    <style>
+    /* 범례·산정기준: 모든 화면에서 버튼 클릭 토글 */
+    #legend-panel, #scoring-panel{
+      display:none;
+      bottom:52px !important;
+      max-height:62vh !important;
+      overflow-y:auto !important;
+      -webkit-overflow-scrolling:touch;
+    }
+    .mobile-panel-toggle{
+      display:block; position:fixed; bottom:8px; z-index:10000;
+      background:rgba(255,255,255,0.97); border:1.5px solid #555;
+      border-radius:16px; padding:6px 12px;
+      font-family:sans-serif; font-size:12px; font-weight:bold;
+      box-shadow:1px 1px 5px rgba(0,0,0,0.3); cursor:pointer;
+    }
+    #legend-toggle{left:8px;}
+    #scoring-toggle{right:8px;}
+    @media (max-width:768px){
+      #legend-panel, #scoring-panel{
+        width:min(82vw,300px) !important;
+      }
+      #legend-panel{left:8px !important;}
+      #scoring-panel{right:8px !important;}
+      #map-title{
+        top:6px !important; font-size:11.5px !important;
+        padding:4px 10px !important; max-width:62vw;
+        white-space:normal; text-align:center;
+      }
+      #map-link{
+        top:auto !important; bottom:8px !important;
+        left:50% !important; right:auto !important;
+        transform:translateX(-50%);
+        font-size:11.5px !important; padding:5px 10px !important;
+        white-space:nowrap;
+      }
+      .leaflet-control-layers-expanded{
+        max-height:55vh; overflow-y:auto; max-width:75vw;
+        -webkit-overflow-scrolling:touch;
+      }
+      #gc-toggle{
+        top:110px !important; left:8px !important;
+        font-size:12px !important; padding:5px 9px !important;
+      }
+      #geocoder-box{
+        width:min(76vw,278px) !important;
+        top:150px !important; left:8px !important;
+      }
+      .leaflet-popup-content{max-width:76vw !important;}
+      .leaflet-popup-content > div{min-width:0 !important;}
+    }
+    </style>
+    <button id="legend-toggle" class="mobile-panel-toggle" type="button">📋 범례</button>
+    <button id="scoring-toggle" class="mobile-panel-toggle" type="button">📊 산정기준</button>
+    <script>
+    (function(){
+      function toggle(id, otherId){
+        var p=document.getElementById(id), o=document.getElementById(otherId);
+        if(!p) return;
+        var shown = getComputedStyle(p).display!=='none';
+        p.style.display = shown?'none':'block';
+        if(!shown && o) o.style.display='none';
+      }
+      var lt=document.getElementById('legend-toggle');
+      var st=document.getElementById('scoring-toggle');
+      if(lt) lt.addEventListener('click',function(){toggle('legend-panel','scoring-panel');});
+      if(st) st.addEventListener('click',function(){toggle('scoring-panel','legend-panel');});
+      /* 레이어 컨트롤 클릭 토글 (모바일·데스크톱 공통):
+         접힌 아이콘 클릭 → 펼침(Leaflet 내장), 컨트롤 바깥 클릭 → 접힘.
+         모바일에서는 펼쳐진 동안 상단 타이틀 숨김(겹침 방지) */
+      window.addEventListener('load',function(){
+        var c=document.querySelector('.leaflet-control-layers');
+        if(!c) return;
+        c.classList.remove('leaflet-control-layers-expanded');
+        function syncTitle(){
+          var t=document.getElementById('map-title');
+          if(t) t.style.visibility=(window.innerWidth<=768 &&
+            c.classList.contains('leaflet-control-layers-expanded'))?'hidden':'';
+        }
+        document.addEventListener('click',function(e){
+          if(!c.contains(e.target)) c.classList.remove('leaflet-control-layers-expanded');
+          setTimeout(syncTitle,30);
+        }, true);
+        window.addEventListener('resize',syncTitle);
+      });
+      /* 주소 검색 박스: 버튼 클릭으로 펼침/접힘 */
+      var gt=document.getElementById('gc-toggle');
+      var gb=document.getElementById('geocoder-box');
+      if(gt&&gb) gt.addEventListener('click',function(){
+        var shown=getComputedStyle(gb).display!=='none';
+        gb.style.display=shown?'none':'block';
+        gt.innerHTML=shown?'🔍 주소 검색 ▾':'🔍 주소 검색 ▴';
+        if(!shown){var i=document.getElementById('gc-input');if(i)setTimeout(function(){i.focus();},60);}
+      });
+    })();
+    </script>
+    
+    <script>(function(){fetch('data/topo_sheets.geojson').then(function(r){return r.json();}).then(function(fc){fc.features.forEach(function(f){var props=f.properties;var nm=props.sheet_name||'';var code=props.sheet_code||'';var mcd=props.sheet_mapidcd||'';var tipCode=mcd?mcd+'  /  '+code:code;var tip='<b>'+nm+'</b><br><span style="color:#555;font-size:11px;">NGII No.&nbsp;'+tipCode+'</span>';var coords=f.geometry.coordinates[0].map(function(c){return[c[1],c[0]];});L.polygon(coords,{color:'#1A4A8A',weight:1.2,fill:true,fillColor:'#4A90D9',fillOpacity:0.06}).bindTooltip(tip,{sticky:true}).addTo(feature_group_c765d94d1086686b50632225af4dd22c);var cx=props.cx||0,cy=props.cy||0;var sub=mcd?'<br><span style="font-weight:normal;font-size:0.85em;color:#336;">'+mcd+'</span>':'';var lbl='<div class="topo-label" style="display:none;pointer-events:none;text-align:center;font-family:Malgun Gothic,sans-serif;color:#1A3A6A;white-space:nowrap;font-weight:bold;line-height:1.3;text-shadow:1px 1px 0 white,-1px -1px 0 white,1px -1px 0 white,-1px 1px 0 white;">'+nm+sub+'</div>';L.marker([cy,cx],{icon:L.divIcon({html:lbl,className:'',iconAnchor:[45,15],iconSize:[90,30]})}).addTo(feature_group_c765d94d1086686b50632225af4dd22c);});});})();</script>
+    
+        <script>
+        (function() {
+            function applyTopoLabels(zoom) {
+                var labels = document.querySelectorAll('.topo-label');
+                var display, size, weight;
+                if (zoom <= 7) {
+                    display = 'none';
+                } else if (zoom === 8) {
+                    display = 'block'; size = '7px'; weight = 'normal';
+                } else if (zoom === 9) {
+                    display = 'block'; size = '9px'; weight = 'bold';
+                } else if (zoom === 10) {
+                    display = 'block'; size = '12px'; weight = 'bold';
+                } else if (zoom === 11) {
+                    display = 'block'; size = '14px'; weight = 'bold';
+                } else {
+                    display = 'block'; size = '17px'; weight = 'bold';
+                }
+                labels.forEach(function(el) {
+                    el.style.display = display;
+                    if (display !== 'none') {
+                        el.style.fontSize   = size;
+                        el.style.fontWeight = weight;
+                    }
+                });
+            }
+            document.addEventListener('DOMContentLoaded', function() {
+                var mapVarName = Object.keys(window).find(
+                    function(k) { return /^map_[a-f0-9]+$/.test(k); }
+                );
+                if (!mapVarName) return;
+                var leafletMap = window[mapVarName];
+                setTimeout(function() { applyTopoLabels(leafletMap.getZoom()); }, 300);
+                leafletMap.on('zoomend', function() {
+                    applyTopoLabels(leafletMap.getZoom());
+                });
+                leafletMap.on('overlayadd overlayremove', function() {
+                    setTimeout(function() { applyTopoLabels(leafletMap.getZoom()); }, 100);
+                });
+            });
+        })();
+        </script>
+        
+    
+    <button id="gc-toggle" type="button" style="
+        position:fixed; top:130px; left:10px; z-index:9999;
+        background:rgba(255,255,255,0.97); border:2px solid #336699;
+        border-radius:8px; padding:6px 11px;
+        font-family:'Malgun Gothic',sans-serif; font-size:12.5px; font-weight:bold;
+        color:#336699; cursor:pointer;
+        box-shadow:2px 2px 8px rgba(0,0,0,0.25);">&#128269; 주소 검색 ▾</button>
+    <div id="geocoder-box" style="
+        display:none;
+        position:fixed; top:172px; left:10px; z-index:9999;
+        background:rgba(255,255,255,0.97); border:2px solid #336699;
+        border-radius:8px; padding:9px 11px;
+        font-family:'Malgun Gothic',sans-serif; font-size:12px;
+        box-shadow:2px 2px 8px rgba(0,0,0,0.25); width:278px;">
+      <b style="font-size:12px;color:#224;">&#128269; 주소 / 지명 / 좌표 검색</b>
+      <div style="display:flex;gap:4px;margin-top:6px;">
+        <input id="gc-input" type="text"
+          placeholder="예: 태백시 / 37.5665,126.9780"
+          style="flex:1;padding:5px 7px;border:1px solid #aac;
+                 border-radius:5px;font-size:11.5px;outline:none;
+                 font-family:'Malgun Gothic',sans-serif;">
+        <button id="gc-btn"
+          style="padding:5px 10px;background:#336699;color:white;
+                 border:none;border-radius:5px;cursor:pointer;
+                 font-size:11.5px;white-space:nowrap;flex-shrink:0;">검색</button>
+      </div>
+      <div style="margin-top:3px;font-size:9.5px;color:#aaa;">
+        위경도 직접 입력 가능: <i>37.5665, 126.9780</i> (위도, 경도)
+      </div>
+      <div id="gc-result" style="margin-top:5px;font-size:11px;color:#444;
+           max-height:200px;overflow-y:auto;border-top:1px solid #eee;
+           padding-top:3px;display:none;"></div>
+    </div>
+
+    <script>
+    (function(){
+      var gcMarker = null;
+      var NOM = 'https://nominatim.openstreetmap.org/search';
+
+      /* ── Folium 지도 객체 탐색 ─────────────────────────────── */
+      function getMap() {
+        var keys = Object.keys(window);
+        for (var i = 0; i < keys.length; i++) {
+          if (/^map_[a-f0-9]{8,}$/.test(keys[i]) && window[keys[i]] &&
+              typeof window[keys[i]].setView === 'function') {
+            return window[keys[i]];
+          }
+        }
+        return null;
+      }
+
+      /* ── 결과 렌더링 ─────────────────────────────────────── */
+      /* note: 상단에 표시할 안내 문자열 (optional) */
+      function gcRender(items, query, note) {
+        var div = document.getElementById('gc-result');
+        if (!div) return;
+        div.style.display = 'block';
+        if (!items || items.length === 0) {
+          div.innerHTML =
+            '<div style="color:#c00;padding:4px 0;">'
+            + '&#10060; <b>"' + query + '"</b> 결과 없음</div>'
+            + '<div style="color:#888;font-size:10px;margin-top:3px;">'
+            + '&#128161; 시&#183;군&#183;구 단위로 검색해 보세요<br>'
+            + '예) <i>안동시</i>, <i>경상북도 안동</i>, <i>설악산</i></div>';
+          return;
+        }
+        var typeMap = {
+          administrative:'행정', road:'도로', amenity:'시설',
+          place:'장소', natural:'자연', tourism:'관광',
+          building:'건물', highway:'도로', residential:'주거',
+          peak:'산', water:'수계', forest:'산림'
+        };
+        var html = note
+          ? '<div style="color:#886;font-size:10px;padding:2px 0 4px;">'
+            + '&#128161; ' + note + '</div>'
+          : '';
+        items.slice(0, 8).forEach(function(item, i) {
+          var parts  = item.display_name.split(',');
+          var label  = parts.slice(0, Math.min(3, parts.length)).join(', ').trim();
+          var badge  = typeMap[item.type] || typeMap[item.class] || '';
+          var lat    = parseFloat(item.lat);
+          var lon    = parseFloat(item.lon);
+          var safe   = item.display_name.replace(/\\/g,'\\\\').replace(/'/g,"\\'");
+          html += '<div style="padding:5px 2px;border-bottom:1px solid #f0f0f0;cursor:pointer;" '
+               +  'onmouseover="this.style.background=\x27#eef3ff\x27"'
+               +  ' onmouseout="this.style.background=\x27\x27"'
+               +  ' onclick="gcJump(' + lat + ',' + lon + ',\x27' + safe + '\x27)">'
+               +  '<span style="color:#336699;font-weight:bold;">' + (i+1) + '.</span> ' + label;
+          if (badge) html += ' <span style="background:#ddeeff;color:#336;font-size:9px;'
+                           + 'padding:1px 3px;border-radius:3px;">' + badge + '</span>';
+          html += '<br><span style="color:#bbb;font-size:10px;">'
+               +  lat.toFixed(5) + '&deg;N &nbsp;' + lon.toFixed(5) + '&deg;E</span></div>';
+        });
+        div.innerHTML = html;
+      }
+
+      /* ── fetch 래퍼 (에러 시 null 반환) ─────────────────────── */
+      function nomFetch(url, cb) {
+        fetch(url)
+          .then(function(r) {
+            if (!r.ok) { console.warn('[GC] HTTP', r.status, url); cb(null); return; }
+            return r.json();
+          })
+          .then(function(d) { if (d !== undefined) cb(d || null); })
+          .catch(function(e) { console.warn('[GC] fetch error:', e.message); cb(null); });
+      }
+
+      /* ── 좌표 파싱 헬퍼 ──────────────────────────────────────── */
+      /* "33.524, 126.894" / "33.524480,126.894162" 등 다양한 구분자 지원 */
+      function parseCoords(q) {
+        /* 숫자 두 개를 쉼표·공백·세미콜론 중 하나로 구분 */
+        var re = /^(-?[0-9]+[.]?[0-9]*)[,; ]+(-?[0-9]+[.]?[0-9]*)$/;
+        var m = q.trim().match(re);
+        if (!m) return null;
+        var a = parseFloat(m[1]), b = parseFloat(m[2]);
+        if (isNaN(a) || isNaN(b)) return null;
+        /* 한반도 범위: 위도 33-38°, 경도 124-132° */
+        if (a >= 33 && a <= 39 && b >= 124 && b <= 132) return {lat:a, lon:b};
+        /* 입력이 경도·위도 순서로 뒤바뀐 경우 */
+        if (b >= 33 && b <= 39 && a >= 124 && a <= 132) return {lat:b, lon:a};
+        /* 한반도 범위 밖이지만 위경도 형식으로 판단되면 그대로 사용 */
+        if (a >= -90 && a <= 90 && b >= -180 && b <= 180) return {lat:a, lon:b};
+        return null;
+      }
+
+      /* ── 검색 메인 (좌표 우선 → 3단계 Nominatim 폴백) ───────── */
+      window.gcSearch = function() {
+        var inp = document.getElementById('gc-input');
+        var div = document.getElementById('gc-result');
+        if (!inp || !div) return;
+        var q = inp.value.trim();
+        if (!q) return;
+
+        /* ① 좌표 직접 입력 감지 ───────────────────────────────── */
+        var coords = parseCoords(q);
+        if (coords) {
+          div.style.display = 'block';
+          div.innerHTML = '<div style="color:#226;padding:3px 0;">'
+            + '&#128205; 좌표 이동: ' + coords.lat.toFixed(5) + '°N, '
+            + coords.lon.toFixed(5) + '°E</div>';
+          gcJump(coords.lat, coords.lon,
+            coords.lat.toFixed(5) + ', ' + coords.lon.toFixed(5));
+          return;
+        }
+
+        div.style.display = 'block';
+        div.innerHTML = '<span style="color:#888;"><i>&#128269; 검색 중...</i></span>';
+        console.log('[GC] query:', q);
+
+        var base = NOM + '?format=json&limit=8&addressdetails=1&accept-language=ko,en';
+
+        /* 시도1: countrycodes=kr, 원문 그대로 */
+        var u1 = base + '&countrycodes=kr&q=' + encodeURIComponent(q);
+        nomFetch(u1, function(d1) {
+          console.log('[GC] try1 count:', d1 ? d1.length : 'null');
+          if (d1 && d1.length > 0) { gcRender(d1, q); return; }
+
+          /* 시도2: countrycodes 없이, "대한민국" 덧붙임 */
+          var u2 = base + '&q=' + encodeURIComponent(q + ' 대한민국');
+          nomFetch(u2, function(d2) {
+            console.log('[GC] try2 count:', d2 ? d2.length : 'null');
+            if (d2 && d2.length > 0) { gcRender(d2, q); return; }
+
+            /* 시도3: 상위 행정구역만 (공백 기준 앞 2토큰) */
+            var tokens = q.trim().split(' ').filter(function(t){return t.length>0;});
+            var short  = tokens.slice(0, Math.min(2, tokens.length)).join(' ');
+            if (short === q) { gcRender([], q); return; }   // 이미 단어 1개
+            console.log('[GC] try3 simplified:', short);
+            var u3 = base + '&countrycodes=kr&q=' + encodeURIComponent(short);
+            nomFetch(u3, function(d3) {
+              console.log('[GC] try3 count:', d3 ? d3.length : 'null');
+              if (d3 && d3.length > 0) {
+                gcRender(d3, short, '<i>"' + short + '"</i> 기준 결과 (주소 단순화)');
+              } else {
+                gcRender([], q);
+              }
+            });
+          });
+        });
+      };
+
+      /* ── 지도 이동 + 마커 ───────────────────────────────────── */
+      window.gcJump = function(lat, lon, name) {
+        var map = getMap();
+        if (!map) { console.warn('[GC] map not found'); return; }
+        map.setView([lat, lon], 13);
+        if (gcMarker) { try { gcMarker.remove(); } catch(e){} gcMarker = null; }
+        var label = name.split(',')[0].trim();
+        gcMarker = L.marker([lat, lon], {
+          icon: L.divIcon({
+            html: '<div style="background:#336699;color:#fff;padding:3px 9px;'
+                + 'border-radius:5px;font-size:12px;white-space:nowrap;'
+                + 'font-family:Malgun Gothic,sans-serif;'
+                + 'box-shadow:1px 2px 6px rgba(0,0,0,0.4);">&#128205; ' + label + '</div>',
+            className: '', iconAnchor:[12, 32]
+          })
+        }).addTo(map);
+        gcMarker.bindPopup(
+          '<b>' + name.split(',').slice(0,3).join(', ') + '</b><br>'
+          + '<span style="color:#666;font-size:11px;">'
+          + lat.toFixed(5) + '&deg;N, ' + lon.toFixed(5) + '&deg;E</span>'
+        ).openPopup();
+        var div = document.getElementById('gc-result');
+        if (div) div.innerHTML =
+          '<div style="color:#226;padding:4px 0;">&#10004; <b>' + label + '</b> 이동 완료</div>';
+      };
+
+      /* ── Enter 키 + 버튼 바인딩 ────────────────────────────── */
+      function bindUI() {
+        var inp = document.getElementById('gc-input');
+        var btn = document.getElementById('gc-btn');
+        if (inp) inp.addEventListener('keydown', function(e) {
+          if (e.key === 'Enter') { e.preventDefault(); window.gcSearch(); }
+        });
+        if (btn) btn.addEventListener('click', function() { window.gcSearch(); });
+      }
+      if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', bindUI);
+      } else {
+        bindUI();
+      }
+    })();
+    </script>
+    
+    
+            <div class="folium-map" id="map_59dc56451147867a6ea3659bbdd4ffd8" ></div>
+        
+</body>
+<script>
+    
+    
+            var map_59dc56451147867a6ea3659bbdd4ffd8 = L.map(
+                "map_59dc56451147867a6ea3659bbdd4ffd8",
+                {
+                    center: [36.5, 127.5],
+                    crs: L.CRS.EPSG3857,
+                    ...{
+  "zoom": 7,
+  "zoomControl": true,
+  "preferCanvas": true,
+}
+
+                }
+            );
+
+            
+
+        
+    
+            var tile_layer_1eb3b5a26ec678cf5b863529521afa26 = L.tileLayer(
+                "https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png",
+                {
+  "minZoom": 0,
+  "maxZoom": 19,
+  "maxNativeZoom": 19,
+  "noWrap": false,
+  "attribution": "\u00a9 \u003ca href=\"https://www.openstreetmap.org/copyright\"\u003eOpenStreetMap\u003c/a\u003e contributors",
+  "subdomains": "abc",
+  "detectRetina": false,
+  "tms": false,
+  "opacity": 1,
+}
+
+            );
+        
+    
+            tile_layer_1eb3b5a26ec678cf5b863529521afa26.addTo(map_59dc56451147867a6ea3659bbdd4ffd8);
+        
+    
+            var tile_layer_12e6b53de5e5ce79e35729396efab09c = L.tileLayer(
+                "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}",
+                {
+  "minZoom": 0,
+  "maxZoom": 18,
+  "maxNativeZoom": 18,
+  "noWrap": false,
+  "attribution": "Esri World Imagery",
+  "subdomains": "abc",
+  "detectRetina": false,
+  "tms": false,
+  "opacity": 1,
+}
+
+            );
+        
+    
+            tile_layer_12e6b53de5e5ce79e35729396efab09c.addTo(map_59dc56451147867a6ea3659bbdd4ffd8);
+        
+    
+            var feature_group_3be229e34d07d37c6d4933f4ea1be4e8 = L.featureGroup(
+                {
+}
+            );
+        
+    
+            feature_group_3be229e34d07d37c6d4933f4ea1be4e8.addTo(map_59dc56451147867a6ea3659bbdd4ffd8);
+        
+    
+            var feature_group_8a0a697ab37a8381a5a4f19d60693135 = L.featureGroup(
+                {
+}
+            );
+        
+    
+            feature_group_8a0a697ab37a8381a5a4f19d60693135.addTo(map_59dc56451147867a6ea3659bbdd4ffd8);
+        
+    
+            var feature_group_a5275360ff26610d0b64e9ad1a9d39db = L.featureGroup(
+                {
+}
+            );
+        
+    
+            feature_group_a5275360ff26610d0b64e9ad1a9d39db.addTo(map_59dc56451147867a6ea3659bbdd4ffd8);
+        
+    
+            var feature_group_1bc1566bd8a26e13c0860617cf5ab6f1 = L.featureGroup(
+                {
+}
+            );
+        
+    
+            feature_group_1bc1566bd8a26e13c0860617cf5ab6f1.addTo(map_59dc56451147867a6ea3659bbdd4ffd8);
+        
+    
+            var feature_group_04b101a95b8cfc0ef930fae9f50a102e = L.featureGroup(
+                {
+}
+            );
+        
+    
+            feature_group_04b101a95b8cfc0ef930fae9f50a102e.addTo(map_59dc56451147867a6ea3659bbdd4ffd8);
+        
+    
+            var feature_group_7078df93246e5e2f72256765fb841306 = L.featureGroup(
+                {
+}
+            );
+        
+    
+            feature_group_7078df93246e5e2f72256765fb841306.addTo(map_59dc56451147867a6ea3659bbdd4ffd8);
+        
+    
+            var feature_group_6ebda052444e07d60321a75fa5e94dbe = L.featureGroup(
+                {
+}
+            );
+        
+    
+            feature_group_6ebda052444e07d60321a75fa5e94dbe.addTo(map_59dc56451147867a6ea3659bbdd4ffd8);
+        
+    
+            var feature_group_764bc9ed925201b5ac1bc19c9d2efed1 = L.featureGroup(
+                {
+}
+            );
+        
+    
+            feature_group_764bc9ed925201b5ac1bc19c9d2efed1.addTo(map_59dc56451147867a6ea3659bbdd4ffd8);
+        
+    
+            var feature_group_72d37cce7c1ad12d66314dd212ddee60 = L.featureGroup(
+                {
+}
+            );
+        
+    
+            feature_group_72d37cce7c1ad12d66314dd212ddee60.addTo(map_59dc56451147867a6ea3659bbdd4ffd8);
+        
+    
+            var feature_group_91f0d8367f098a75666c6943977a8800 = L.featureGroup(
+                {
+}
+            );
+        
+    
+            feature_group_91f0d8367f098a75666c6943977a8800.addTo(map_59dc56451147867a6ea3659bbdd4ffd8);
+        
+    
+            var feature_group_6f6fd368b30a2f64a66a6b6e4f5f3b27 = L.featureGroup(
+                {
+}
+            );
+        
+    
+            var feature_group_46b8a5bccdb8bb676b667af4dd381663 = L.featureGroup(
+                {
+}
+            );
+        
+    
+            var feature_group_ab7e604189c44a35b2356cf5bd358ff6 = L.featureGroup(
+                {
+}
+            );
+        
+    
+            var feature_group_c1b6b754a86065ad482189e8be434aa1 = L.featureGroup(
+                {
+}
+            );
+        
+    
+            var feature_group_ac88063f69ab348db91458402f920f1f = L.featureGroup(
+                {
+}
+            );
+        
+    
+            var feature_group_dbe5aed91694a7a2bc97cb47ef5d0d96 = L.featureGroup(
+                {
+}
+            );
+        
+    
+            var feature_group_f6ba8e015b76e94d9afa2fab5706c83e = L.featureGroup(
+                {
+}
+            );
+        
+    
+            var feature_group_ff42659e910e06e009b23c735f823fb5 = L.featureGroup(
+                {
+}
+            );
+        
+    
+            var feature_group_15bbb8d541157a82e3a677d097656c67 = L.featureGroup(
+                {
+}
+            );
+        
+    
+            var feature_group_de4185ca7dde50ad06636c465aa02ee1 = L.featureGroup(
+                {
+}
+            );
+        
+    
+            var feature_group_945e2df495e3b4bdff007c28f6f88400 = L.featureGroup(
+                {
+}
+            );
+        
+    
+            var feature_group_ac5df2c661a15910f5f6089c5789005a = L.featureGroup(
+                {
+}
+            );
+        
+    
+            var feature_group_ef388fe2f1c06a5b04637797cba7b6f6 = L.featureGroup(
+                {
+}
+            );
+        
+    
+            var feature_group_359c8992ef0059034986950cd6b1ecbf = L.featureGroup(
+                {
+}
+            );
+        
+    
+            var feature_group_d4444492dd69845828a2ebe246f81358 = L.featureGroup(
+                {
+}
+            );
+        
+    
+            var feature_group_994a5a1ddf4593e6f184acae4b0e3490 = L.featureGroup(
+                {
+}
+            );
+        
+    
+            var feature_group_8e7505c58a48c72fbb0c9bc508d5620d = L.featureGroup(
+                {
+}
+            );
+        
+    
+            var feature_group_aa995e38e6db193e782eacb024cd6696 = L.featureGroup(
+                {
+}
+            );
+        
+    
+            var feature_group_8f629de2e76528b6388c01f3e2e5dd94 = L.featureGroup(
+                {
+}
+            );
+        
+    
+            feature_group_8f629de2e76528b6388c01f3e2e5dd94.addTo(map_59dc56451147867a6ea3659bbdd4ffd8);
+        
+    
+            var feature_group_b5dd467118515d4c5dfc35229c211898 = L.featureGroup(
+                {
+}
+            );
+        
+    
+            feature_group_b5dd467118515d4c5dfc35229c211898.addTo(map_59dc56451147867a6ea3659bbdd4ffd8);
+        
+    
+            var feature_group_01cb783149193fb3d0d6b90d695a5912 = L.featureGroup(
+                {
+}
+            );
+        
+    
+            feature_group_01cb783149193fb3d0d6b90d695a5912.addTo(map_59dc56451147867a6ea3659bbdd4ffd8);
+        
+    
+            var feature_group_560bd0e906b0e47852914db084d17b8d = L.featureGroup(
+                {
+}
+            );
+        
+    
+            feature_group_560bd0e906b0e47852914db084d17b8d.addTo(map_59dc56451147867a6ea3659bbdd4ffd8);
+        
+    
+            var feature_group_86237282c24c280f2f0fb48c6f0af95c = L.featureGroup(
+                {
+}
+            );
+        
+    
+            feature_group_86237282c24c280f2f0fb48c6f0af95c.addTo(map_59dc56451147867a6ea3659bbdd4ffd8);
+        
+    
+            var feature_group_7b36494d25269131e244737fbadf093d = L.featureGroup(
+                {
+}
+            );
+        
+    
+            var feature_group_c765d94d1086686b50632225af4dd22c = L.featureGroup(
+                {
+}
+            );
+        
+    
+            var layer_control_8cf805c412670feb783335e718c02ab2_layers = {
+                base_layers : {
+                    "OpenStreetMap" : tile_layer_1eb3b5a26ec678cf5b863529521afa26,
+                    "\uc704\uc131 \uc774\ubbf8\uc9c0 (Esri)" : tile_layer_12e6b53de5e5ce79e35729396efab09c,
+                },
+                overlays :  {
+                    "\u26a1 [1] \uace0\uc555\ucca0\ud0d1\u00b7\uc1a1\uc804\ud0d1 \uc81c\uc678 (1.0 km)" : feature_group_3be229e34d07d37c6d4933f4ea1be4e8,
+                    "\ud83d\ude86 [2] \ucca0\ub3c4 \uc81c\uc678 (5.0 km)" : feature_group_8a0a697ab37a8381a5a4f19d60693135,
+                    "\ud83c\udfd9\ufe0f [3a] \ud575\uc2ec\ub3c4\uc2ec\u00b7\uc0b0\uc5c5 \uc81c\uc678 (500m)" : feature_group_a5275360ff26610d0b64e9ad1a9d39db,
+                    "\ud83c\udfd8\ufe0f [3b] \uc8fc\uac70\u00b7\ucde8\ub77d \uc81c\uc678 (300m)" : feature_group_1bc1566bd8a26e13c0860617cf5ab6f1,
+                    "\ud83d\udd29 [4] \ud30c\uc774\ud504\ub77c\uc778 \uc81c\uc678 (0.5 km)" : feature_group_04b101a95b8cfc0ef930fae9f50a102e,
+                    "\ud83d\udce1 [5] \ud1b5\uc2e0\ud0d1\u00b7\uae30\uc9c0\uad6d \uc81c\uc678 (0.5 km)" : feature_group_7078df93246e5e2f72256765fb841306,
+                    "\ud83d\udca8 [6] \ud48d\ub825\ubc1c\uc804\uae30 \uc81c\uc678 (0.5 km)" : feature_group_6ebda052444e07d60321a75fa5e94dbe,
+                    "\u26cf\ufe0f [7] \ucc44\uc11d\uc7a5\u00b7\uad11\uc0b0 \uc81c\uc678 (1.0 km)" : feature_group_764bc9ed925201b5ac1bc19c9d2efed1,
+                    "\ud83e\udea8 [\uc9c0\uc9c8] \uc790\uc131 \uc554\uc885 \uc81c\uc678 (\ud604\ubb34\uc554\u00b7\ubc18\ub824\uc554\u00b7\ud654\uc0b0\uc554\ub958)" : feature_group_72d37cce7c1ad12d66314dd212ddee60,
+                    "\u3030\ufe0f [\uc9c0\uc9c8] \ub2e8\uce35 \ubc84\ud37c \uc81c\uc678 (500m)" : feature_group_91f0d8367f098a75666c6943977a8800,
+                    "\u25ab\ufe0f [\ucc38\uace0] \ubcc0\ub3d9\ud3ed P90-P10: \u003c30 nT" : feature_group_6f6fd368b30a2f64a66a6b6e4f5f3b27,
+                    "\u25ab\ufe0f [\ucc38\uace0] \ubcc0\ub3d9\ud3ed P90-P10: 30~150 nT" : feature_group_46b8a5bccdb8bb676b667af4dd381663,
+                    "\u25ab\ufe0f [\ucc38\uace0] \ubcc0\ub3d9\ud3ed P90-P10: 150~400 nT" : feature_group_ab7e604189c44a35b2356cf5bd358ff6,
+                    "\u25ab\ufe0f [\ucc38\uace0] \ubcc0\ub3d9\ud3ed P90-P10: 400~800 nT" : feature_group_c1b6b754a86065ad482189e8be434aa1,
+                    "\ud83d\udfe9 |\u2207\u0394T| \u003c 5 nT/km \u2014 \ub9e4\uc6b0 \ud3c9\ud0c4 (10\uc810)" : feature_group_ac88063f69ab348db91458402f920f1f,
+                    "\ud83d\udfe9 |\u2207\u0394T| 5~15 nT/km \u2014 \uc591\ud638" : feature_group_dbe5aed91694a7a2bc97cb47ef5d0d96,
+                    "\ud83d\udfe8 |\u2207\u0394T| 15~40 nT/km \u2014 \ubcf4\ud1b5" : feature_group_f6ba8e015b76e94d9afa2fab5706c83e,
+                    "\ud83d\udfe7 |\u2207\u0394T| 40~100 nT/km \u2014 \uae09\ubcc0 (\ud604\uc7a5 \uac80\uc99d)" : feature_group_ff42659e910e06e009b23c735f823fb5,
+                    "\ud83d\udfe5 |\u2207\u0394T| \u2265 100 nT/km \u2014 \uadf9\uc2ec (\uc815\ubc00 \uc790\ub825\uce21\ub7c9)" : feature_group_15bbb8d541157a82e3a677d097656c67,
+                    "\ud83c\udfaf \uad8c\uc7a5 \uac04\uaca9 \u003c 35 km \u2014 \uc870\ubc00 \ubc30\uce58 \ud544\uc694" : feature_group_de4185ca7dde50ad06636c465aa02ee1,
+                    "\ud83c\udfaf \uad8c\uc7a5 \uac04\uaca9 35~50 km" : feature_group_945e2df495e3b4bdff007c28f6f88400,
+                    "\ud83c\udfaf \uad8c\uc7a5 \uac04\uaca9 50~65 km" : feature_group_ac5df2c661a15910f5f6089c5789005a,
+                    "\ud83c\udfaf \uad8c\uc7a5 \uac04\uaca9 \u2265 65 km \u2014 \uc131\uae40 \ud5c8\uc6a9" : feature_group_ef388fe2f1c06a5b04637797cba7b6f6,
+                    "\ud83d\udea8 \ud06c\uac8c \ubd80\uc871 \u2014 \ubcf4\uac15 1\uc21c\uc704 (\uc804\uad6d \ud3c9\uade0 \ubd80\uc871\uc758 1.4\ubc30 \uc774\uc0c1)" : feature_group_359c8992ef0059034986950cd6b1ecbf,
+                    "\ud83d\udfe3 \ud3c9\uade0\ubcf4\ub2e4 \ubd80\uc871 (1.0~1.4\ubc30)" : feature_group_d4444492dd69845828a2ebe246f81358,
+                    "\ud83d\udfea \ud3c9\uade0\ubcf4\ub2e4 \uc591\ud638 (0.7~1.0\ubc30)" : feature_group_994a5a1ddf4593e6f184acae4b0e3490,
+                    "\u2b1c \ucda9\ubd84 \u2014 \ud3c9\uade0\ubcf4\ub2e4 \ud06c\uac8c \uc591\ud638 (\u003c0.7\ubc30)" : feature_group_8e7505c58a48c72fbb0c9bc508d5620d,
+                    "\uaca9\uc790\uc810 \uc804\uccb4 (\ucc38\uace0)" : feature_group_aa995e38e6db193e782eacb024cd6696,
+                    "\ud83d\udd34 \uc6b0\uc120\uc21c\uc704 1\ub4f1\uae09 (\ucd5c\uc6b0\uc120, \ubaa8\ub378 \uacf5\ubc31 \uc9c0\uc5ed)" : feature_group_8f629de2e76528b6388c01f3e2e5dd94,
+                    "\ud83d\udfe0 \uc6b0\uc120\uc21c\uc704 2\ub4f1\uae09 (\uc6b0\uc120)" : feature_group_b5dd467118515d4c5dfc35229c211898,
+                    "\ud83d\udfe2 \uc6b0\uc120\uc21c\uc704 3\ub4f1\uae09 (\uc77c\ubc18)" : feature_group_01cb783149193fb3d0d6b90d695a5912,
+                    "\ud83c\udfaf \uae30\uc874 \uce21\uc815\uc810 \u2014 \uc120\uc810 \ub300\uc0c1 (16)" : feature_group_560bd0e906b0e47852914db084d17b8d,
+                    "\u2b50 \uae30\uc874 \uce21\uc815\uc810 \u2014 \uae30\ud0c0\u00b7\uc800\uc218\uc9c0 \uc124\uce58 (14)" : feature_group_86237282c24c280f2f0fb48c6f0af95c,
+                    "\u25ab\ufe0f \uae30\uc874 \uce21\uc815\uc810 \u2014 \uc61b \uc704\uce58 (3, \uad00\uce21\ub9dd \uc81c\uc678)" : feature_group_7b36494d25269131e244737fbadf093d,
+                    "\ud83d\udcd0 1:50,000 \uc9c0\ud615\ub3c4 \ub3c4\uc5fd (15\u0027\u00d715\u0027)" : feature_group_c765d94d1086686b50632225af4dd22c,
+                },
+            };
+            let layer_control_8cf805c412670feb783335e718c02ab2 = L.control.layers(
+                layer_control_8cf805c412670feb783335e718c02ab2_layers.base_layers,
+                layer_control_8cf805c412670feb783335e718c02ab2_layers.overlays,
+                {
+  "position": "topright",
+  "collapsed": false,
+  "autoZIndex": true,
+}
+            ).addTo(map_59dc56451147867a6ea3659bbdd4ffd8);
+
+        
+</script>
+</html>
